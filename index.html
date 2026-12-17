@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Hey Nathaly — Weekend Invite from Abdel</title>
   <meta name="description" content="A quick weekend invite for Nathaly from Abdel: Friday Dec 18, Saturday Dec 19, or Sunday Dec 20.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2317101f'/%3E%3Cpath d='M16 25.5s-8.2-5.2-8.2-11A4.6 4.6 0 0 1 16 11a4.6 4.6 0 0 1 8.2 3.5c0 5.8-8.2 11-8.2 11Z' fill='%23ff6b9d'/%3E%3C/svg%3E">
@@ -48,7 +48,19 @@
       <!-- STEP 1: Welcome & Pick a Day -->
       <section class="step is-active" data-step="0" aria-labelledby="step1-title">
         <div class="media-pill">
-          <video id="welcome-video" src="assets/videos/bunny-peek.mp4" autoplay muted loop playsinline aria-label="Cute bunny peeking around the screen"></video>
+          <video
+            id="welcome-video"
+            src="assets/videos/bunny-peek.mp4"
+            poster="assets/videos/bunny-peek-poster.webp"
+            width="540"
+            height="960"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-label="Cute bunny peeking around the screen"
+          ></video>
         </div>
 
         <h1 id="step1-title">Hey <span class="accent">Nathaly</span> ✨</h1>
@@ -62,16 +74,29 @@
           <button type="button" class="dodge-btn" id="dodge-btn">I'm not free 🙈</button>
         </div>
 
-        <!-- Inline reaction when "I'm not free" gets caught/dodges 3 times -->
+        <!-- Inline reaction when "I'm not free" dodges 3 times -->
         <div class="nope-reveal" id="nope-reveal" hidden>
           <div class="nope-video-wrap">
-            <video id="nope-video" src="assets/videos/bunny-kiss.mp4" muted loop playsinline aria-label="Cute grumpy bunny winking and blowing a kiss"></video>
+            <video
+              id="nope-video"
+              src="assets/videos/bunny-kiss.mp4"
+              poster="assets/videos/bunny-kiss-poster.webp"
+              width="536"
+              height="952"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Cute grumpy bunny winking and blowing a kiss"
+            ></video>
             <button type="button" class="mini-sound-btn" id="nope-sound-btn">Sound on 🔊</button>
           </div>
           <div class="nope-copy">
             <h2>Nice try, Nathaly 🥺</h2>
-            <p>Chocolate and good vibes are waiting — pick a day above instead?</p>
-            <button type="button" class="primary-btn" id="nope-ok-btn">Okay fine, show me the days 💕</button>
+            <div class="nope-actions">
+              <button type="button" class="primary-btn" id="nope-ok-btn">Okay, I'll pick a day 💕</button>
+              <button type="button" class="secondary-btn" id="nope-confirm-btn">I'm really not free 🙈</button>
+            </div>
           </div>
         </div>
       </section>
@@ -107,35 +132,40 @@
 
       <!-- STEP 4: Final Confirm & Funny Celebration -->
       <section class="step" data-step="3" hidden aria-labelledby="step4-title">
-        <!-- Pre-submit confirmation -->
+        <!-- Pre-submit confirmation (no early WhatsApp escape so the finale plays next) -->
         <div class="confirm-view" id="confirm-view">
-          <h1 id="step4-title">Looks like a date! 💗</h1>
+          <h1 id="step4-title">Our weekend plan ✨</h1>
           <p class="subtitle" id="confirm-summary-line">
-            Saturday, Dec 19 · Horror Movie + Chocolate · Talk to Me
+            Saturday, Dec 19 - Horror Movie + Chocolate - Talk to Me
           </p>
 
           <form class="confirm-form" id="confirm-form">
             <textarea id="note-input" rows="2" placeholder="Any note for Abdel? (snack request, time...)" aria-label="Optional note for Abdel"></textarea>
 
             <button type="submit" class="primary-btn big-cta" id="confirm-btn">
-              <span id="confirm-btn-text">I'm coming! Send to Abdel 💌</span>
+              <span id="confirm-btn-text">I'm coming! Send to Abdel ✨</span>
             </button>
-
-            <div class="quick-links">
-              <a class="text-link" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">Or send on WhatsApp</a>
-              <span aria-hidden="true">&middot;</span>
-              <button type="button" class="text-link" id="copy-btn">Copy plan</button>
-            </div>
           </form>
         </div>
 
         <!-- Post-submit celebration (runs Mi Pan Su Su Sum in the background + dancing puppy!) -->
         <div class="celebrate-view" id="celebrate-view" hidden>
           <div class="celebrate-video-wrap">
-            <video id="celebrate-video" src="assets/videos/puppy-conga.mp4" muted loop playsinline aria-label="Happy puppy dancing in celebration"></video>
+            <video
+              id="celebrate-video"
+              src="assets/videos/puppy-conga.mp4"
+              poster="assets/videos/puppy-conga-poster.webp"
+              width="540"
+              height="960"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Happy puppy dancing in celebration"
+            ></video>
           </div>
 
-          <h1>YESS! Can't wait, <span class="accent">Nathaly</span> 🎉</h1>
+          <h1 id="celebrate-title">YESS! Can't wait, <span class="accent">Nathaly</span> 🎉</h1>
           <p class="subtitle" id="celebrate-message">
             Sending your plan to Abdel right now!
           </p>

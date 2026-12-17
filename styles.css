@@ -63,8 +63,15 @@ body {
   color: var(--ink);
   font-family: "Onest", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: coarse) {
+  button,
+  a.primary-btn {
+    min-block-size: 44px;
+  }
 }
 
 button,
@@ -164,7 +171,11 @@ button {
   min-block-size: 100dvb;
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: 1.25rem 1.25rem 2rem;
+  padding:
+    max(1.25rem, env(safe-area-inset-top, 0px))
+    max(1.25rem, env(safe-area-inset-right, 0px))
+    max(2rem, env(safe-area-inset-bottom, 0px))
+    max(1.25rem, env(safe-area-inset-left, 0px));
 }
 
 .top-bar {
@@ -428,25 +439,26 @@ button {
   inset-inline-start: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.26rem 0.65rem;
+  padding: 0.3rem 0.75rem;
+  min-block-size: 32px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(14, 8, 20, 0.78);
+  background: rgba(14, 8, 20, 0.82);
   color: var(--ink);
 }
 
 .nope-copy h2 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.75rem;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-size: 1.45rem;
 }
 
-.nope-copy p {
-  margin: 0 0 0.9rem;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
+.nope-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
 /* Step 2: 2 clean visual plan cards */
@@ -683,28 +695,6 @@ button {
 .ghost-btn:hover {
   border-color: var(--pink);
   background: rgba(255, 107, 157, 0.1);
-}
-
-.quick-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-}
-
-.text-link {
-  background: none;
-  border: none;
-  padding: 0.2rem;
-  color: var(--ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.text-link:hover {
-  color: var(--pink);
 }
 
 .celebrate-video-wrap {

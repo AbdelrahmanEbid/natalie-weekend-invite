@@ -8,6 +8,7 @@
     dayId: "saturday",
     planId: "horror",
     combo: false,
+    notFree: false,
     movieTitle: cfg.movies[0].title,
     note: "",
     dodges: 0,
@@ -20,6 +21,7 @@
     backBtn: document.getElementById("back-btn"),
     soundBtn: document.getElementById("sound-toggle-btn"),
     soundLabel: document.getElementById("sound-toggle-label"),
+    welcomeVideo: document.getElementById("welcome-video"),
     dayChoices: document.getElementById("day-choices"),
     dodgeBtn: document.getElementById("dodge-btn"),
     dodgeZone: document.getElementById("dodge-zone"),
@@ -27,6 +29,7 @@
     nopeVideo: document.getElementById("nope-video"),
     nopeSoundBtn: document.getElementById("nope-sound-btn"),
     nopeOkBtn: document.getElementById("nope-ok-btn"),
+    nopeConfirmBtn: document.getElementById("nope-confirm-btn"),
     chosenDayLabel: document.getElementById("chosen-day-label"),
     planCards: document.getElementById("plan-cards"),
     comboBtn: document.getElementById("combo-btn"),
@@ -34,15 +37,15 @@
     customMovieForm: document.getElementById("custom-movie-form"),
     customMovieInput: document.getElementById("custom-movie-input"),
     confirmView: document.getElementById("confirm-view"),
+    step4Title: document.getElementById("step4-title"),
     confirmSummaryLine: document.getElementById("confirm-summary-line"),
     confirmForm: document.getElementById("confirm-form"),
     noteInput: document.getElementById("note-input"),
     confirmBtn: document.getElementById("confirm-btn"),
     confirmBtnText: document.getElementById("confirm-btn-text"),
-    waLink: document.getElementById("whatsapp-link"),
-    copyBtn: document.getElementById("copy-btn"),
     celebrateView: document.getElementById("celebrate-view"),
     celebrateVideo: document.getElementById("celebrate-video"),
+    celebrateTitle: document.getElementById("celebrate-title"),
     celebrateMsg: document.getElementById("celebrate-message"),
     celebrateWaLink: document.getElementById("celebrate-wa-link"),
     celebrateCopyBtn: document.getElementById("celebrate-copy-btn"),
@@ -103,6 +106,20 @@
     draw();
   }
 
+  function syncAmbientVideos() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!els.welcomeVideo) return;
+    if (reduced) {
+      els.welcomeVideo.removeAttribute("autoplay");
+      els.welcomeVideo.pause();
+      return;
+    }
+    if (state.step === 0) {
+      els.welcomeVideo.muted = true;
+      els.welcomeVideo.play().catch(() => {});
+    }
+  }
+
   /* Directional View Transitions navigation */
   function goToStep(nextStep, direction = "forward") {
     const apply = () => {
@@ -119,6 +136,7 @@
       }
       els.backBtn.hidden = nextStep === 0 || (nextStep === 3 && state.submitted);
       renderCurrentStep();
+      syncAmbientVideos();
       window.scrollTo({ top: 0, behavior: "instant" });
     };
 
@@ -139,14 +157,31 @@
   }
 
   function buildSummaryText() {
+    if (state.notFree) {
+      const lines = [
+        `Hey ${cfg.senderName}! I'm not free this weekend (Dec 18-20).`
+      ];
+      if (state.note.trim()) {
+        lines.push(`Note: "${state.note.trim()}"`);
+      }
+      return lines.join("\n");
+    }
+
     const day = getActiveDay();
     const planText = state.combo
       ? "Pink Christmas Market + Horror Movie & Chocolate"
       : cfg.plans[state.planId].title;
-    const moviePart =
-      state.planId === "horror" || state.combo ? ` · Movie: ${state.movieTitle}` : "";
-    const notePart = state.note.trim() ? `\nNote: "${state.note.trim()}"` : "";
-    return `Hey ${cfg.senderName}! I picked our weekend plan ✨\n${day.title}, ${day.date} · ${planText}${moviePart}${notePart}`;
+    const lines = [
+      `Hey ${cfg.senderName}! I picked our weekend plan:`,
+      `${day.title}, ${day.date} - ${planText}`
+    ];
+    if (state.planId === "horror" || state.combo) {
+      lines.push(`Movie: ${state.movieTitle}`);
+    }
+    if (state.note.trim()) {
+      lines.push(`Note: "${state.note.trim()}"`);
+    }
+    return lines.join("\n");
   }
 
   function buildWhatsAppUrl() {
@@ -165,8 +200,9 @@
       btn.innerHTML = `<strong>${day.title}</strong><span>${day.date}</span><small>${day.note}</small>`;
       btn.addEventListener("click", () => {
         state.dayId = day.id;
+        state.notFree = false;
         els.nopeReveal.hidden = true;
-        if (els.nopeVideo) els.nopeVideo.muted = true;
+        pauseNopeVideo();
         goToStep(1, "forward");
       });
       els.dayChoices.appendChild(btn);
@@ -177,12 +213,14 @@
     els.planCards.innerHTML = "";
     for (const key of ["horror", "market"]) {
       const plan = cfg.plans[key];
+      const w = key === "horror" ? 960 : 1200;
+      const h = key === "horror" ? 1280 : 900;
       const card = document.createElement("button");
       card.type = "button";
       card.className = "plan-card";
       card.innerHTML = `
         <div class="plan-photo">
-          <img src="${plan.image}" alt="${plan.imageAlt}">
+          <img src="${plan.image}" alt="${plan.imageAlt}" width="${w}" height="${h}">
         </div>
         <h2>${plan.title}</h2>
         <p>${plan.subtitle}</p>
@@ -190,6 +228,7 @@
       card.addEventListener("click", () => {
         state.planId = plan.id;
         state.combo = false;
+        state.notFree = false;
         if (plan.id === "horror") {
           goToStep(2, "forward");
         } else {
@@ -208,7 +247,7 @@
       card.className = "movie-card";
       card.innerHTML = `
         <div class="movie-poster">
-          <img src="${movie.poster}" alt="${movie.title} (${movie.year}) poster">
+          <img src="${movie.poster}" alt="${movie.title} (${movie.year}) poster" width="255" height="380">
         </div>
         <h2>${movie.title}</h2>
         <p>${movie.vibe}</p>
@@ -225,16 +264,42 @@
     const day = getActiveDay();
     els.chosenDayLabel.textContent = `${day.title} (${day.date})`;
 
-    const planText = state.combo
-      ? "Both: Pink Christmas + Horror & Chocolate"
-      : cfg.plans[state.planId].title;
-    const moviePart =
-      state.planId === "horror" || state.combo ? ` · ${state.movieTitle}` : "";
-    els.confirmSummaryLine.textContent = `${day.title}, ${day.date} · ${planText}${moviePart}`;
+    if (state.notFree) {
+      els.step4Title.textContent = "Not free this weekend ✨";
+      els.confirmSummaryLine.textContent = "I'm not free Dec 18-20 — want to leave a note for Abdel?";
+      els.noteInput.placeholder = "Suggest another day or leave a quick note...";
+      els.confirmBtnText.textContent = "Send to Abdel ✨";
+      if (els.celebrateVideo) {
+        const targetVideo = cfg.media.nopeVideo;
+        if (els.celebrateVideo.getAttribute("src") !== targetVideo) {
+          els.celebrateVideo.setAttribute("src", targetVideo);
+          els.celebrateVideo.setAttribute("poster", cfg.media.nopePoster || "");
+          els.celebrateVideo.load();
+        }
+      }
+      els.celebrateTitle.innerHTML = `Got it, <span class="accent">${cfg.recipientName}</span> 💛`;
+    } else {
+      const planText = state.combo
+        ? "Both: Pink Christmas + Horror & Chocolate"
+        : cfg.plans[state.planId].title;
+      const moviePart =
+        state.planId === "horror" || state.combo ? ` - ${state.movieTitle}` : "";
+      els.step4Title.textContent = "Our weekend plan ✨";
+      els.confirmSummaryLine.textContent = `${day.title}, ${day.date} - ${planText}${moviePart}`;
+      els.noteInput.placeholder = "Any note for Abdel? (snack request, time...)";
+      els.confirmBtnText.textContent = "I'm coming! Send to Abdel ✨";
+      if (els.celebrateVideo) {
+        const targetVideo = cfg.media.celebrateVideo;
+        if (els.celebrateVideo.getAttribute("src") !== targetVideo) {
+          els.celebrateVideo.setAttribute("src", targetVideo);
+          els.celebrateVideo.setAttribute("poster", cfg.media.celebratePoster || "");
+          els.celebrateVideo.load();
+        }
+      }
+      els.celebrateTitle.innerHTML = `YESS! Can't wait, <span class="accent">${cfg.recipientName}</span> 🎉`;
+    }
 
-    const waHref = buildWhatsAppUrl();
-    els.waLink.href = waHref;
-    els.celebrateWaLink.href = waHref;
+    els.celebrateWaLink.href = buildWhatsAppUrl();
     els.noteInput.value = state.note;
 
     els.confirmView.hidden = state.submitted;
@@ -244,9 +309,21 @@
   /* Sneaky "I'm not free" dodge + bunny kiss reveal */
   const dodgeTexts = ["Wait, really? 👀", "Nope, try again 😜", "Look at this face 🥺"];
 
-  function handleDodge() {
+  function updateNopeSoundBtn() {
+    if (!els.nopeSoundBtn || !els.nopeVideo) return;
+    els.nopeSoundBtn.textContent = els.nopeVideo.muted ? "Sound on 🔊" : "Mute 🔇";
+  }
+
+  function pauseNopeVideo() {
+    if (!els.nopeVideo) return;
+    els.nopeVideo.pause();
+    els.nopeVideo.muted = true;
+    updateNopeSoundBtn();
+  }
+
+  function handleDodge(fromClick = false) {
     if (state.dodges >= 3) {
-      showNopeReveal();
+      showNopeReveal(fromClick);
       return;
     }
     state.dodges += 1;
@@ -263,16 +340,38 @@
     }
     els.dodgeBtn.textContent = dodgeTexts[state.dodges - 1];
     if (state.dodges >= 3) {
-      showNopeReveal();
+      showNopeReveal(fromClick);
     }
   }
 
-  function showNopeReveal() {
+  function showNopeReveal(fromClick = false) {
     els.dodgeBtn.style.setProperty("--dx", "0px");
     els.dodgeBtn.style.setProperty("--dy", "0px");
     els.dodgeBtn.style.setProperty("--drot", "0deg");
     els.nopeReveal.hidden = false;
-    els.nopeVideo?.play().catch(() => {});
+    requestAnimationFrame(() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.nopeReveal.scrollIntoView({
+        behavior: reduced ? "instant" : "smooth",
+        block: "center"
+      });
+    });
+    if (!els.nopeVideo) return;
+
+    els.nopeVideo.currentTime = 0;
+    if (fromClick) {
+      els.nopeVideo.muted = false;
+      updateNopeSoundBtn();
+      els.nopeVideo.play().catch(() => {
+        els.nopeVideo.muted = true;
+        updateNopeSoundBtn();
+        els.nopeVideo.play().catch(() => {});
+      });
+    } else {
+      els.nopeVideo.muted = true;
+      updateNopeSoundBtn();
+      els.nopeVideo.play().catch(() => {});
+    }
   }
 
   function burstConfetti() {
@@ -319,27 +418,41 @@
   async function submitPlan(event) {
     event.preventDefault();
     const day = getActiveDay();
-    const planText = state.combo
-      ? "Both: Pink Christmas + Horror & Chocolate"
-      : cfg.plans[state.planId].title;
+    const planText = state.notFree
+      ? "Not free this weekend"
+      : state.combo
+        ? "Both: Pink Christmas + Horror & Chocolate"
+        : cfg.plans[state.planId].title;
 
     els.confirmBtn.disabled = true;
     els.confirmBtnText.textContent = "Sending to Abdel...";
 
-    // Play the funny Mi Pan Su Su Sum clip immediately on her confirmation click!
-    playCelebrationAudio();
+    if (!state.notFree) {
+      // Play the funny Mi Pan Su Su Sum clip immediately on her confirmation click!
+      playCelebrationAudio();
+    }
 
-    const payload = {
-      _subject: `Nathaly said YES for ${day.title} (${day.date})! 💌`,
-      _template: "table",
-      _captcha: "false",
-      From: cfg.recipientName,
-      To: cfg.senderName,
-      Day: `${day.title}, ${day.date}`,
-      Plan: planText,
-      Movie: state.planId === "horror" || state.combo ? state.movieTitle : "Market only",
-      Note: state.note.trim() || "(no extra note)"
-    };
+    const payload = state.notFree
+      ? {
+          _subject: "Nathaly isn't free this weekend (Dec 18-20) 🙈",
+          _template: "table",
+          _captcha: "false",
+          From: cfg.recipientName,
+          To: cfg.senderName,
+          Availability: "Not free Dec 18-20",
+          Note: state.note.trim() || "(no extra note)"
+        }
+      : {
+          _subject: `Nathaly said YES for ${day.title} (${day.date})! 💌`,
+          _template: "table",
+          _captcha: "false",
+          From: cfg.recipientName,
+          To: cfg.senderName,
+          Day: `${day.title}, ${day.date}`,
+          Plan: planText,
+          Movie: state.planId === "horror" || state.combo ? state.movieTitle : "Market only",
+          Note: state.note.trim() || "(no extra note)"
+        };
 
     state.submitted = true;
     try {
@@ -348,9 +461,14 @@
       // Ignore storage errors
     }
 
-    burstConfetti();
+    if (!state.notFree) {
+      burstConfetti();
+    }
     goToStep(3, "forward");
-    els.celebrateVideo?.play().catch(() => {});
+    if (els.celebrateVideo) {
+      els.celebrateVideo.muted = true;
+      els.celebrateVideo.play().catch(() => {});
+    }
 
     try {
       const res = await fetch(
@@ -363,21 +481,32 @@
       );
       const data = await res.json().catch(() => ({}));
       if (res.ok && (data.success === true || data.success === "true")) {
-        els.celebrateMsg.textContent = `Sent to ${cfg.senderName}'s inbox! See you ${day.title}, ${day.date} 💕`;
+        els.celebrateMsg.textContent = state.notFree
+          ? `Sent to ${cfg.senderName}! Tap WhatsApp below if you want to chat.`
+          : `Sent to ${cfg.senderName}'s inbox! See you ${day.title}, ${day.date} 💕`;
       } else {
-        els.celebrateMsg.textContent = `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
+        els.celebrateMsg.textContent = state.notFree
+          ? `Tap WhatsApp below to let ${cfg.senderName} know directly.`
+          : `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
       }
     } catch {
-      els.celebrateMsg.textContent = `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
+      els.celebrateMsg.textContent = state.notFree
+        ? `Tap WhatsApp below to let ${cfg.senderName} know directly.`
+        : `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
     } finally {
       els.confirmBtn.disabled = false;
-      els.confirmBtnText.textContent = "I'm coming! Send to Abdel 💌";
+      els.confirmBtnText.textContent = state.notFree
+        ? "Send to Abdel ✨"
+        : "I'm coming! Send to Abdel ✨";
     }
   }
 
   /* Event listeners */
   els.backBtn.addEventListener("click", () => {
-    if (state.step === 3 && (state.planId === "market" && !state.combo)) {
+    if (state.step === 3 && state.notFree) {
+      state.notFree = false;
+      goToStep(0, "backward");
+    } else if (state.step === 3 && (state.planId === "market" && !state.combo)) {
       goToStep(1, "backward");
     } else if (state.step > 0) {
       goToStep(state.step - 1, "backward");
@@ -385,27 +514,40 @@
   });
 
   els.dodgeBtn.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") handleDodge();
+    if (e.pointerType === "mouse") handleDodge(false);
   });
 
-  els.dodgeBtn.addEventListener("click", handleDodge);
+  els.dodgeBtn.addEventListener("click", () => handleDodge(true));
 
   els.nopeSoundBtn.addEventListener("click", () => {
     if (!els.nopeVideo) return;
     els.nopeVideo.muted = !els.nopeVideo.muted;
-    els.nopeSoundBtn.textContent = els.nopeVideo.muted ? "Sound on 🔊" : "Mute 🔇";
+    updateNopeSoundBtn();
+    if (!els.nopeVideo.muted) {
+      els.nopeVideo.play().catch(() => {});
+    }
   });
 
   els.nopeOkBtn.addEventListener("click", () => {
     els.nopeReveal.hidden = true;
-    if (els.nopeVideo) els.nopeVideo.muted = true;
+    pauseNopeVideo();
     state.dodges = 0;
     els.dodgeBtn.textContent = "I'm not free 🙈";
+  });
+
+  els.nopeConfirmBtn.addEventListener("click", () => {
+    if (!state.notFree) state.note = "";
+    state.notFree = true;
+    state.submitted = false;
+    pauseNopeVideo();
+    els.nopeReveal.hidden = true;
+    goToStep(3, "forward");
   });
 
   els.comboBtn.addEventListener("click", () => {
     state.combo = true;
     state.planId = "horror";
+    state.notFree = false;
     goToStep(2, "forward");
   });
 
@@ -419,7 +561,7 @@
 
   els.noteInput.addEventListener("input", (e) => {
     state.note = e.target.value;
-    els.waLink.href = buildWhatsAppUrl();
+    els.celebrateWaLink.href = buildWhatsAppUrl();
   });
 
   els.confirmForm.addEventListener("submit", submitPlan);
@@ -437,7 +579,6 @@
     }
   }
 
-  els.copyBtn.addEventListener("click", () => copySummary(els.copyBtn));
   els.celebrateCopyBtn.addEventListener("click", () => copySummary(els.celebrateCopyBtn));
 
   els.soundBtn.addEventListener("click", () => {
@@ -457,8 +598,16 @@
   });
 
   els.startOverBtn.addEventListener("click", () => {
+    const wasNotFree = state.notFree;
     state.submitted = false;
+    state.notFree = false;
+    if (wasNotFree) state.note = "";
+    state.dodges = 0;
+    els.dodgeBtn.textContent = "I'm not free 🙈";
     stopCelebrationAudio();
+    if (els.celebrateVideo) {
+      els.celebrateVideo.pause();
+    }
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -472,4 +621,5 @@
   renderMovies();
   initSparkles();
   renderCurrentStep();
+  syncAmbientVideos();
 })();
