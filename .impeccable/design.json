@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T16:08:47Z",
+  "title": "Design System: CITA-MATÓN · Midnight Date Dispenser",
+  "extensions": {
+    "colorMeta": {
+      "magenta-pink": {
+        "role": "primary",
+        "displayName": "Magenta Pink",
+        "canonical": "#ff3e9d",
+        "tonalRamp": ["#1d000c", "#470026", "#7b0045", "#b30067", "#e9228b", "#ff74af", "#ffb5d0", "#ffe7ef"]
+      },
+      "candy-pink-soft": {
+        "role": "primary",
+        "displayName": "Candy Pink Soft",
+        "canonical": "#ff8bc3",
+        "tonalRamp": ["#1d000e", "#46002a", "#73164b", "#a0346e", "#c85a91", "#e987b5", "#ffb4d6", "#ffe7f1"]
+      },
+      "electric-cyan": {
+        "role": "secondary",
+        "displayName": "Electric Cyan",
+        "canonical": "#36e2f5",
+        "tonalRamp": ["#000e11", "#002a2f", "#004c54", "#00717b", "#0098a6", "#35bfcf", "#80dfec", "#c9f9ff"]
+      },
+      "cacao-gold": {
+        "role": "tertiary",
+        "displayName": "Cacao Gold",
+        "canonical": "#f4b942",
+        "tonalRamp": ["#120900", "#312100", "#573d00", "#815c00", "#ad7c00", "#d3a242", "#efc780", "#ffeccb"]
+      },
+      "cacao-gold-tint": {
+        "role": "tertiary",
+        "displayName": "Cacao Gold Tint",
+        "canonical": "rgba(244, 185, 66, 0.14)",
+        "tonalRamp": ["#120900", "#312100", "#573d00", "#815c00", "#ad7c00", "#d3a242", "#efc780", "#ffeccb"]
+      },
+      "confetti-mint": {
+        "role": "tertiary",
+        "displayName": "Confetti Mint",
+        "canonical": "#4be39c",
+        "tonalRamp": ["#000f06", "#002d19", "#005031", "#00764a", "#009f65", "#4bc58a", "#8ae4b3", "#c3ffdc"]
+      },
+      "plum-ground": {
+        "role": "neutral",
+        "displayName": "Plum Ground",
+        "canonical": "#120b1b",
+        "tonalRamp": ["#0d0911", "#26212e", "#453f50", "#675f74", "#8a8297", "#aea7ba", "#d1cadb", "#f1ecf9"]
+      },
+      "console-bay": {
+        "role": "neutral",
+        "displayName": "Console Bay",
+        "canonical": "#1b1129",
+        "tonalRamp": ["#0d0914", "#272032", "#463d56", "#685d7a", "#8b809f", "#afa5c1", "#d1c9e0", "#f1ebfd"]
+      },
+      "recessed-slot": {
+        "role": "neutral",
+        "displayName": "Recessed Slot",
+        "canonical": "#241736",
+        "tonalRamp": ["#0e0816", "#281f35", "#473c5a", "#695b80", "#8c7ea5", "#b0a4c6", "#d2c8e5", "#f2eaff"]
+      },
+      "slot-hover": {
+        "role": "neutral",
+        "displayName": "Slot Hover",
+        "canonical": "#2d1d43",
+        "tonalRamp": ["#0e0718", "#281e38", "#483a5e", "#6a5a85", "#8d7caa", "#b1a3cb", "#d3c7e9", "#f1eaff"]
+      },
+      "media-well": {
+        "role": "neutral",
+        "displayName": "Media Well",
+        "canonical": "#0d0815",
+        "tonalRamp": ["#0c0a11", "#26222c", "#443f4e", "#666071", "#898295", "#ada8b8", "#d0cbd9", "#f0ecf7"]
+      },
+      "cream-ink": {
+        "role": "neutral",
+        "displayName": "Cream Ink",
+        "canonical": "#fff6e5",
+        "tonalRamp": ["#0e0b06", "#28231b", "#484235", "#6a6254", "#8d8576", "#b1aa9c", "#d3cdc2", "#f3eee5"]
+      },
+      "lavender-ink": {
+        "role": "neutral",
+        "displayName": "Lavender Ink",
+        "canonical": "#d4c7e6",
+        "tonalRamp": ["#0d0913", "#272030", "#473d54", "#695d78", "#8c809c", "#b0a5bf", "#d2c9de", "#f2ebfc"]
+      },
+      "ink-on-accent": {
+        "role": "neutral",
+        "displayName": "Ink on Accent",
+        "canonical": "#120b1b",
+        "tonalRamp": ["#0d0911", "#26212e", "#453f50", "#675f74", "#8a8297", "#aea7ba", "#d1cadb", "#f1ecf9"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Cream Hairline",
+        "canonical": "rgba(255, 246, 229, 0.16)",
+        "tonalRamp": ["#0e0b06", "#28231b", "#484235", "#6a6254", "#8d8576", "#b1aa9c", "#d3cdc2", "#f3eee5"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Cream Border",
+        "canonical": "rgba(255, 246, 229, 0.34)",
+        "tonalRamp": ["#0e0b06", "#28231b", "#484235", "#6a6254", "#8d8576", "#b1aa9c", "#d3cdc2", "#f3eee5"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero invitation headline only, balanced across viewports."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Below-the-fold section headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Console bay headings, market spotlight title, and sad-drawer heading."
+      },
+      "card-title": {
+        "displayName": "Card & Slot Titles",
+        "purpose": "Day slot dates, activity capsules, movie titles, pass header, and dialog title."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero explanatory copy alongside the main headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default document text and market copy."
+      },
+      "body-sm": {
+        "displayName": "Supporting Body",
+        "purpose": "Movie descriptions, Spanish subtitles, dialog notes, and footer attribution."
+      },
+      "label": {
+        "displayName": "Label & Control",
+        "purpose": "Secondary actions, form labels, and interactive toggles."
+      },
+      "mono-telemetry": {
+        "displayName": "Mono Telemetry",
+        "purpose": "Tabular countdown clocks, step badges, day tags, runtimes, and ticket keys."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-bay",
+        "value": "0 20px 42px -12px rgba(5, 2, 12, 0.72)",
+        "purpose": "Primary elevation for console bays, sad-sticker drawer, market spotlight, and RSVP ticket."
+      },
+      {
+        "name": "shadow-card",
+        "value": "0 12px 28px -8px rgba(5, 2, 12, 0.65)",
+        "purpose": "Marquee header bar and resting movie lineup cards."
+      },
+      {
+        "name": "shadow-slot-active",
+        "value": "0 12px 24px -10px rgba(5, 2, 12, 0.78)",
+        "purpose": "Pressed illumination lift on active day slots."
+      },
+      {
+        "name": "shadow-capsule-active",
+        "value": "0 12px 26px -10px rgba(5, 2, 12, 0.78)",
+        "purpose": "Pressed illumination lift on active plan capsules."
+      },
+      {
+        "name": "shadow-cta",
+        "value": "0 14px 28px -10px rgba(5, 2, 12, 0.8)",
+        "purpose": "Grounding shadow beneath primary pink action buttons."
+      },
+      {
+        "name": "shadow-movie-selected",
+        "value": "0 16px 34px -10px rgba(5, 2, 12, 0.85)",
+        "purpose": "Raised elevation on the actively picked movie card."
+      },
+      {
+        "name": "shadow-sticker",
+        "value": "0 12px 24px -8px rgba(0, 0, 0, 0.65)",
+        "purpose": "Drop shadow under the -3deg rotated cream sticker frame."
+      },
+      {
+        "name": "shadow-dialog",
+        "value": "0 28px 60px -12px rgba(0, 0, 0, 0.85)",
+        "purpose": "Top-layer modal shadow for the YouTube trailer dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary exponential ease-out curve for slots, capsules, buttons, cards, and modals."
+      },
+      {
+        "name": "duration-micro",
+        "value": "0.2s ease",
+        "purpose": "Hover border and background shifts on pills, secondary buttons, and dodge text."
+      },
+      {
+        "name": "duration-panel",
+        "value": "0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "State transitions on day slots, capsules, and top-layer dialog open/close."
+      },
+      {
+        "name": "duration-dodge",
+        "value": "0.34s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Spring displacement for the bounded No-puedo button dodge transform."
+      },
+      {
+        "name": "confetti-fall",
+        "value": "1.7s cubic-bezier(0.2, 0.8, 0.4, 1) forwards",
+        "purpose": "Celebratory RSVP confirmation confetti fall suppressed under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast magenta-pink commitment CTA with directional arrow icon and spring hover lift.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>Lock in my plan</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-block-size: 3.5rem; padding: 0.95rem 1.85rem; border-radius: var(--radius-md, 15px); border: 2px solid transparent; background: var(--pink, #ff3e9d); color: var(--ink-on-accent, #120b1b); font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: 1.18rem; font-weight: 800; cursor: pointer; box-shadow: 0 14px 28px -10px rgba(5, 2, 12, 0.8); transition: transform 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), background-color 0.2s ease; } .ds-btn-primary svg { inline-size: 20px; block-size: 20px; flex-shrink: 0; } .ds-btn-primary:hover { background: var(--pink-soft, #ff8bc3); transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Recessed-slot utility trigger for trailer modal, WhatsApp share, and clipboard copy actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg><span>Trailer</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-block-size: 2.9rem; padding: 0.68rem 1.2rem; border-radius: var(--radius-sm, 10px); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease; } .ds-btn-secondary svg { inline-size: 20px; block-size: 20px; flex-shrink: 0; } .ds-btn-secondary:hover { border-color: var(--cyan, #36e2f5); background: var(--bg-slot-hover, #2d1d43); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Movie Pick Toggle",
+      "kind": "button",
+      "refersTo": "button-pick-movie",
+      "description": "Toggle button on movie cards showing idle slot state and active cacao-gold selected state.",
+      "html": "<div class=\"ds-pick-row\"><button type=\"button\" class=\"ds-btn-pick-movie\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"/></svg><span>Picked 🍫</span></button><button type=\"button\" class=\"ds-btn-pick-movie\" aria-pressed=\"false\">Pick this movie</button></div>",
+      "css": ".ds-pick-row { display: flex; flex-wrap: wrap; gap: 0.55rem; } .ds-btn-pick-movie { display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; min-block-size: 2.85rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm, 10px); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-btn-pick-movie:hover { border-color: var(--gold, #f4b942); } .ds-btn-pick-movie[aria-pressed=\"true\"] { background: var(--gold, #f4b942); border-color: var(--gold, #f4b942); color: var(--ink-on-accent, #120b1b); } .ds-btn-pick-movie:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Marquee Console Header",
+      "kind": "nav",
+      "refersTo": "marquee-bar",
+      "description": "Top console chassis bar carrying brand mark, sequential steps, soundtrack toggle pill, and deadline countdown.",
+      "html": "<header class=\"ds-marquee\"><div class=\"ds-brand\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M8 10h8M8 14h5\"/><circle cx=\"17\" cy=\"14\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/></svg><span>CITA-MATÓN · ABDEL &rarr; NATALIE</span></div><span class=\"ds-marquee-steps\" aria-hidden=\"true\">01 DÍA &middot; 02 PLAN &middot; 03 ENVIAR</span><div class=\"ds-marquee-meta\"><button type=\"button\" class=\"ds-sound-pill\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg><span>Mi Pan Su Su Sum</span></button><span class=\"ds-deadline-pill\">PINK CHRISTMAS CLOSES DEC 20 · 3D 4H LEFT</span></div></header>",
+      "css": ".ds-marquee { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 1.25rem; padding: 0.85rem 1.25rem; background: var(--bg-bay, #1b1129); border: 2px solid var(--pink, #ff3e9d); border-radius: var(--radius-md, 15px); box-shadow: var(--shadow-card, 0 12px 28px -8px rgba(5, 2, 12, 0.65)); color: var(--ink, #fff6e5); } .ds-brand { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 800; letter-spacing: -0.01em; color: var(--cyan, #36e2f5); } .ds-brand svg { inline-size: 24px; block-size: 24px; flex-shrink: 0; } .ds-marquee-steps { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-soft, #d4c7e6); } .ds-marquee-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; } .ds-sound-pill { display: inline-flex; align-items: center; gap: 0.42rem; font-family: var(--font-body, \"Onest\", sans-serif); font-size: 0.84rem; font-weight: 700; padding: 0.38rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; } .ds-sound-pill svg { inline-size: 16px; block-size: 16px; flex-shrink: 0; } .ds-sound-pill:hover { border-color: var(--cyan, #36e2f5); } .ds-sound-pill[aria-pressed=\"true\"] { background: var(--cyan, #36e2f5); border-color: var(--cyan, #36e2f5); color: var(--ink-on-accent, #120b1b); } .ds-sound-pill:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; } .ds-deadline-pill { display: inline-flex; align-items: center; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--pink, #ff3e9d); color: var(--ink-on-accent, #120b1b); padding: 0.42rem 0.85rem; border-radius: 999px; }"
+    },
+    {
+      "name": "Status & Telemetry Chips",
+      "kind": "chip",
+      "refersTo": "deadline-pill",
+      "description": "Capsule telemetry tags covering urgency countdowns, inactive day badges, and cyan active state.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-chip-deadline\">DEC 18–20 · PINK MARKET CLOSES DEC 20</span><span class=\"ds-chip-tag\">Cosy kickoff</span><span class=\"ds-chip-tag ds-chip-active\">Best for Market</span><button type=\"button\" class=\"ds-chip-sound\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg><span>Pause Mi Pan</span></button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; background: var(--bg-bay, #1b1129); padding: 0.85rem 1rem; border-radius: var(--radius-md, 15px); } .ds-chip-deadline { display: inline-flex; align-items: center; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--pink, #ff3e9d); color: var(--ink-on-accent, #120b1b); padding: 0.42rem 0.85rem; border-radius: 999px; } .ds-chip-tag { display: inline-flex; align-items: center; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0.32rem 0.68rem; border-radius: 999px; border: 1px solid rgba(255, 246, 229, 0.22); color: var(--ink-soft, #d4c7e6); } .ds-chip-active { background: var(--cyan, #36e2f5); border-color: var(--cyan, #36e2f5); color: var(--ink-on-accent, #120b1b); } .ds-chip-sound { display: inline-flex; align-items: center; gap: 0.42rem; font-family: var(--font-body, \"Onest\", sans-serif); font-size: 0.84rem; font-weight: 700; padding: 0.38rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--cyan, #36e2f5); background: var(--cyan, #36e2f5); color: var(--ink-on-accent, #120b1b); cursor: pointer; } .ds-chip-sound svg { inline-size: 16px; block-size: 16px; } .ds-chip-sound:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Input & Combo Toggle",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Plum-ground input field with cyan caret/focus ring paired with a recessed-slot combo checkbox toggle.",
+      "html": "<div class=\"ds-field-stack\"><div class=\"ds-field-group\"><label for=\"ds-movie-input\">Got another horror movie in mind, Natalie? 👀</label><input id=\"ds-movie-input\" class=\"ds-text-input\" type=\"text\" placeholder=\"Type another movie title (optional)\"></div><label class=\"ds-combo-toggle\"><input type=\"checkbox\" checked><span>Combo mode: Do BOTH Pink Christmas + Horror &amp; Chocolate!</span></label></div>",
+      "css": ".ds-field-stack { display: grid; gap: 0.85rem; padding: 1.1rem; background: var(--bg-bay, #1b1129); border: 1.5px solid var(--border-subtle, rgba(255, 246, 229, 0.16)); border-radius: var(--radius-md, 15px); color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); } .ds-field-group { display: grid; gap: 0.4rem; } .ds-field-group label { font-weight: 700; font-size: 0.95rem; } .ds-text-input { inline-size: 100%; background: var(--bg-ground, #120b1b); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); border-radius: var(--radius-sm, 10px); padding: 0.72rem 0.95rem; color: var(--ink, #fff6e5); font-family: inherit; font-size: 0.98rem; caret-color: var(--cyan, #36e2f5); } .ds-text-input::placeholder { color: var(--ink-soft, #d4c7e6); opacity: 0.78; } .ds-text-input:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; } .ds-combo-toggle { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border-radius: var(--radius-sm, 10px); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); font-weight: 600; cursor: pointer; } .ds-combo-toggle input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--pink, #ff3e9d); } .ds-combo-toggle input:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Movie Lineup Card",
+      "kind": "card",
+      "refersTo": "movie-card",
+      "description": "Selected cacao-gold movie starter card with recessed media well, tabular metadata, vibe note, and pick/trailer actions.",
+      "html": "<article class=\"ds-movie-card ds-is-selected\"><div class=\"ds-movie-thumb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><polygon points=\"10 9 16 12 10 15 10 9\"/></svg><span>16:9 TRAILER FRAME</span></div><div class=\"ds-movie-body\"><div class=\"ds-movie-meta\">2023 · 95 min</div><h3>Talk to Me</h3><p class=\"ds-movie-vibe\">Supernatural chaos · zero boring filler</p><p class=\"ds-movie-desc\">High-energy Aussie horror — perfect excuse to grab the chocolate bowl every 5 minutes.</p><div class=\"ds-movie-actions\"><button type=\"button\" class=\"ds-movie-pick\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6L9 17l-5-5\"/></svg><span>Picked 🍫</span></button><button type=\"button\" class=\"ds-movie-trailer\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg><span>Trailer</span></button></div></div></article>",
+      "css": ".ds-movie-card { max-inline-size: 360px; background: var(--bg-bay, #1b1129); border: 1.5px solid var(--border-subtle, rgba(255, 246, 229, 0.16)); border-radius: var(--radius-lg, 22px); overflow: hidden; display: flex; flex-direction: column; color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); box-shadow: var(--shadow-card, 0 12px 28px -8px rgba(5, 2, 12, 0.65)); transition: border-color 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.25s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-movie-card.ds-is-selected { border-color: var(--gold, #f4b942); border-width: 2px; box-shadow: 0 16px 34px -10px rgba(5, 2, 12, 0.85); } .ds-movie-thumb { aspect-ratio: 16 / 9; background: #0d0815; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; color: var(--ink-soft, #d4c7e6); font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.75rem; letter-spacing: 0.06em; } .ds-movie-thumb svg { inline-size: 30px; block-size: 30px; color: var(--gold, #f4b942); } .ds-movie-body { padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; } .ds-movie-meta { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.78rem; color: var(--gold, #f4b942); } .ds-movie-body h3 { margin: 0; font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: 1.35rem; line-height: 1.15; } .ds-movie-vibe { margin: 0; font-size: 0.88rem; font-weight: 700; color: var(--pink-soft, #ff8bc3); } .ds-movie-desc { margin: 0; font-size: 0.94rem; color: var(--ink-soft, #d4c7e6); line-height: 1.5; } .ds-movie-actions { margin-block-start: auto; padding-block-start: 0.55rem; display: grid; grid-template-columns: 1fr auto; gap: 0.55rem; } .ds-movie-pick { display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; min-block-size: 2.85rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm, 10px); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); font-weight: 700; font-size: 0.92rem; cursor: pointer; } .ds-movie-pick[aria-pressed=\"true\"] { background: var(--gold, #f4b942); border-color: var(--gold, #f4b942); color: var(--ink-on-accent, #120b1b); } .ds-movie-trailer { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-block-size: 2.9rem; padding: 0.68rem 1.2rem; border-radius: var(--radius-sm, 10px); border: 1.5px solid var(--border-strong, rgba(255, 246, 229, 0.34)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); font-weight: 700; font-size: 0.95rem; cursor: pointer; } .ds-movie-trailer svg { inline-size: 20px; block-size: 20px; } .ds-movie-trailer:hover { border-color: var(--cyan, #36e2f5); background: var(--bg-slot-hover, #2d1d43); } .ds-movie-pick:focus-visible, .ds-movie-trailer:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Illuminated Day Slot & Plan Capsule",
+      "kind": "custom",
+      "refersTo": "day-slot",
+      "description": "Signature dual-bay console selectors showing cyan-illuminated day slot and gold-framed activity capsule.",
+      "html": "<div class=\"ds-console-pair\"><div class=\"ds-bay\"><button type=\"button\" class=\"ds-day-slot\" aria-pressed=\"true\"><span class=\"ds-day-main\"><span class=\"ds-day-date\">Sat Dec 19</span><span class=\"ds-day-es\">Sábado estrella</span></span><span class=\"ds-day-tag\">Best for Market</span></button><button type=\"button\" class=\"ds-day-slot\" aria-pressed=\"false\"><span class=\"ds-day-main\"><span class=\"ds-day-date\">Sun Dec 20</span><span class=\"ds-day-es\">Domingo final</span></span><span class=\"ds-day-tag\">Last day · 10 PM</span></button></div><div class=\"ds-bay\"><button type=\"button\" class=\"ds-capsule\" data-plan=\"horror\" aria-pressed=\"true\"><span class=\"ds-capsule-thumb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5L4.8 8.2l5-.7z\"/></svg></span><span class=\"ds-capsule-title\">Horror + Chocolate 🍫</span><span class=\"ds-capsule-sub\">Peli de miedo + mucho chocolate</span><span class=\"ds-capsule-status\">3 trailers &rarr;</span></button></div></div>",
+      "css": ".ds-console-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); } .ds-bay { background: var(--bg-bay, #1b1129); border: 1.5px solid var(--border-subtle, rgba(255, 246, 229, 0.16)); border-radius: var(--radius-lg, 22px); padding: 1.15rem; box-shadow: var(--shadow-bay, 0 20px 42px -12px rgba(5, 2, 12, 0.72)); display: flex; flex-direction: column; gap: 0.72rem; } .ds-day-slot { inline-size: 100%; min-block-size: 4.35rem; padding: 0.85rem 1.05rem; border-radius: var(--radius-md, 15px); border: 1.5px solid var(--border-subtle, rgba(255, 246, 229, 0.16)); background: var(--bg-slot, #241736); color: var(--ink, #fff6e5); text-align: start; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; cursor: pointer; transition: background-color 0.28s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.28s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.28s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-day-slot:hover { background: var(--bg-slot-hover, #2d1d43); border-color: var(--border-strong, rgba(255, 246, 229, 0.34)); transform: translateY(-1px); } .ds-day-slot[aria-pressed=\"true\"] { border-color: var(--cyan, #36e2f5); border-width: 2px; background: linear-gradient(90deg, rgba(255, 62, 157, 0.3), rgba(54, 226, 245, 0.18)); box-shadow: 0 12px 24px -10px rgba(5, 2, 12, 0.78); } .ds-day-main { display: flex; flex-direction: column; gap: 0.12rem; } .ds-day-date { font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: 1.25rem; font-weight: 800; } .ds-day-es { font-size: 0.92rem; color: var(--ink-soft, #d4c7e6); } .ds-day-tag { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0.32rem 0.68rem; border-radius: 999px; border: 1px solid rgba(255, 246, 229, 0.22); color: var(--ink-soft, #d4c7e6); } .ds-day-slot[aria-pressed=\"true\"] .ds-day-tag { background: var(--cyan, #36e2f5); border-color: var(--cyan, #36e2f5); color: var(--ink-on-accent, #120b1b); } .ds-capsule { padding: 0.95rem; border-radius: var(--radius-md, 15px); border: 2px solid var(--gold, #f4b942); background: linear-gradient(170deg, rgba(244, 185, 66, 0.22), rgba(27, 17, 41, 0.95)); box-shadow: 0 12px 26px -10px rgba(5, 2, 12, 0.78); color: var(--ink, #fff6e5); text-align: start; display: flex; flex-direction: column; gap: 0.65rem; cursor: pointer; } .ds-capsule-thumb { inline-size: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-sm, 10px); background: #0d0815; display: grid; place-items: center; color: var(--gold, #f4b942); } .ds-capsule-thumb svg { inline-size: 28px; block-size: 28px; } .ds-capsule-title { font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: 1.3rem; font-weight: 800; line-height: 1.15; } .ds-capsule-sub { font-size: 0.9rem; color: var(--ink-soft, #d4c7e6); } .ds-capsule-status { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.76rem; font-weight: 700; color: var(--gold, #f4b942); } .ds-day-slot:focus-visible, .ds-capsule:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Dodging Trap Arena",
+      "kind": "custom",
+      "refersTo": "button-dodge",
+      "description": "Dashed trap zone containing preview badge, hint label, and bounded spring-offset dodge button.",
+      "html": "<div class=\"ds-dodge-arena\"><span class=\"ds-dodge-peek\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 10h.01M15 10h.01M9 16c1.2-1.2 4.8-1.2 6 0\"/></svg></span><span class=\"ds-dodge-hint\">Secret trap:</span><button type=\"button\" class=\"ds-btn-dodge\">No puedo / Not free 🙈</button></div>",
+      "css": ".ds-dodge-arena { position: relative; min-block-size: 4.9rem; inline-size: min(100%, 480px); padding: 0.65rem 1rem; border-radius: var(--radius-md, 15px); border: 1.5px dashed rgba(255, 246, 229, 0.2); background: rgba(27, 17, 41, 0.55); display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; overflow: hidden; font-family: var(--font-body, \"Onest\", sans-serif); } .ds-dodge-peek { inline-size: 40px; block-size: 40px; border-radius: 10px; border: 1.5px solid rgba(255, 62, 157, 0.45); background: var(--bg-slot, #241736); color: var(--pink-soft, #ff8bc3); display: grid; place-items: center; flex-shrink: 0; } .ds-dodge-peek svg { inline-size: 20px; block-size: 20px; } .ds-dodge-hint { font-size: 0.86rem; color: var(--ink-soft, #d4c7e6); margin-inline-end: auto; } .ds-btn-dodge { min-block-size: 2.75rem; padding: 0.6rem 1.1rem; border-radius: var(--radius-sm, 10px); border: 1.5px dashed var(--border-strong, rgba(255, 246, 229, 0.34)); background: rgba(36, 23, 54, 0.88); color: var(--ink-soft, #d4c7e6); font-size: 0.94rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 0.34s var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s ease, color 0.2s ease; } .ds-btn-dodge:hover { border-color: var(--pink-soft, #ff8bc3); color: var(--ink, #fff6e5); transform: translate3d(-18px, -4px, 0) rotate(-4deg); } .ds-btn-dodge:focus-visible { outline: 3px solid var(--cyan, #36e2f5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Weekend Pass Ticket",
+      "kind": "card",
+      "refersTo": "rsvp-box",
+      "description": "Cyan-framed split ticket container pairing live pass summary rows across a dashed tear perforation with RSVP status.",
+      "html": "<div class=\"ds-rsvp-box\"><div class=\"ds-pass-preview\"><h3>Natalie &amp; Abdel · Weekend Pass</h3><dl class=\"ds-pass-dl\"><div class=\"ds-pass-row\"><dt>DAY</dt><dd>Sat Dec 19 (Sábado estrella)</dd></div><div class=\"ds-pass-row\"><dt>MAIN PLAN</dt><dd>Horror Movie + Chocolate</dd></div><div class=\"ds-pass-row\"><dt>MOVIE PICK</dt><dd>Talk to Me (2023)</dd></div></dl></div><div class=\"ds-submit-status\"><p>Locked in &amp; emailed to Abdel! 🎉</p></div></div>",
+      "css": ".ds-rsvp-box { background: var(--bg-bay, #1b1129); border: 2px solid var(--cyan, #36e2f5); border-radius: var(--radius-lg, 22px); padding: 1.6rem; box-shadow: var(--shadow-bay, 0 20px 42px -12px rgba(5, 2, 12, 0.72)); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.75rem; align-items: start; color: var(--ink, #fff6e5); font-family: var(--font-body, \"Onest\", sans-serif); } .ds-pass-preview { padding-inline-end: 1.4rem; border-inline-end: 2px dashed rgba(54, 226, 245, 0.35); display: grid; gap: 0.85rem; } .ds-pass-preview h3 { margin: 0; font-family: var(--font-display, \"Bricolage Grotesque\", sans-serif); font-size: 1.4rem; color: var(--cyan, #36e2f5); } .ds-pass-dl { margin: 0; display: grid; gap: 0.65rem; } .ds-pass-row { display: flex; justify-content: space-between; gap: 1rem; border-block-end: 1px solid var(--border-subtle, rgba(255, 246, 229, 0.16)); padding-block-end: 0.45rem; } .ds-pass-row dt { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.8rem; color: var(--ink-soft, #d4c7e6); } .ds-pass-row dd { margin: 0; font-weight: 700; text-align: end; } .ds-submit-status { padding: 1rem 1.15rem; border-radius: var(--radius-md, 15px); border: 1.5px solid var(--mint, #4be39c); background: rgba(75, 227, 156, 0.12); } .ds-submit-status p { margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Nocturnal Prize Console",
+    "overview": "CITA-MATÓN treats a personal weekend invitation as a tactile, illuminated nocturnal prize machine rather than a generic centered greeting card or sterile calendar poll. Deep plum chassis layers establish nocturnal atmosphere while recessed console bays and stepped violet slots organize every interaction into crisp, touch-ready targets. Warm cream typography and lavender-tinted secondary copy preserve high legibility across dark surfaces without resorting to flat neutral grays.\n\nThe interface rejects clichéd pastel Valentine templates, decorative zero-offset neon glows, and scroll-gated reveal animations in favor of immediate clarity and responsive warmth. Electric cyan marks navigation, selection strips, and pass telemetry; hot magenta-pink drives primary commitment and Pink Christmas market energy; and warm cacao gold highlights cozy movie-night choices and alert fallbacks. Exponential spring transitions and a bounded dodging interaction provide playful personality while keeping all resting elements visible and keyboard-accessible.",
+    "keyCharacteristics": [
+      "Deep four-step plum surface ladder (`#120b1b` ground to `#2d1d43` hovered slots) with ambient corner-lit radial atmosphere.",
+      "Role-separated high-luminance accents (`#ff3e9d` pink, `#36e2f5` cyan, `#f4b942` gold) paired exclusively with `#120b1b` dark ink on filled controls.",
+      "Self-hosted tri-font pairing: expressive heavy `Bricolage Grotesque` headlines, readable `Onest` bilingual copy, and tabular `JetBrains Mono` console telemetry.",
+      "Concentric nested geometry stepping down from `22px` outer bays through `15px` interactive slots to `10px` inner thumbnails and inputs.",
+      "Built-surface parity across scrollbars, text selection, input carets, link underlines, and `3px` cyan keyboard focus rings."
+    ],
+    "rules": [
+      {
+        "name": "The Plum-to-Slot Step Rule",
+        "body": "Surface hierarchy progresses strictly by tonal stepping from Plum Ground (`#120b1b`) to Console Bay (`#1b1129`) to Recessed Slot (`#241736`) to Slot Hover (`#2d1d43`); never place a darker background inside a lighter slot except for recessed `#0d0815` media wells and `#120b1b` input fields.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role-Lit Accent Rule",
+        "body": "Reserve Magenta Pink (`#ff3e9d`) for primary actions and market urgency, Electric Cyan (`#36e2f5`) for navigation, focus, and date telemetry, and Cacao Gold (`#f4b942`) for movie picks and warning recovery; never apply dark ink except `#120b1b` on top of filled accent pills or buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Gray-On-Plum Rule",
+        "body": "Derive all muted ink and hairlines from warm cream (`#fff6e5` at `16%`/`34%` alpha) or plum-tinted lavender (`#d4c7e6`); never introduce neutral `#888` or pure black/gray text on plum surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Apply `JetBrains Mono` with `font-variant-numeric: tabular-nums` exclusively to time, date, countdown, runtime, step-index, and key-label telemetry; never set conversational prose in monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight-Display Balance Rule",
+        "body": "Keep display weights at `800` with `-0.02em` to `-0.03em` letter-spacing (never tighter than `-0.04em`) and pair `text-wrap: balance` with `46ch–56ch` prose measures so bilingual titles break cleanly across viewports.",
+        "section": "typography"
+      },
+      {
+        "name": "The First-Viewport Console Rule",
+        "body": "Keep the marquee, hero headline, dual decision bays, live status dispatch, and action deck tightly composed above the fold (`1.25rem` grid gaps on desktop; `0.55rem–0.6rem` on `<= 560px` mobile with side-by-side `2`-column capsules) so the primary decision requires zero scrolling before interaction.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tonal Chassis + Directional Shadow Rule",
+        "body": "Always pair elevated cards and bays with downward vertical offset and negative spread in dark plum shadow (`rgba(5, 2, 12, 0.65–0.85)`); never use zero-offset colored neon glow halos or flat hard-offset neobrutalist shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Visible-At-Rest Motion Rule",
+        "body": "Keep every primary section opaque and stationary on initial load, reserve spring motion (`cubic-bezier(0.16, 1, 0.3, 1)`) for direct user feedback (slot activation, button lift, bounded dodge, dialog reveal), and guard every transform or keyframe animation with `prefers-reduced-motion: reduce`.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Container Step Rule",
+        "body": "Nested controls step down one radius tier (`22px` bay -> `15px` slot/capsule -> `10px` inner thumbnail/button); never place a sharper-cornered `22px` box inside a `15px` parent or match identical outer and inner radii across padded frames.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Built-Surface Parity Rule",
+        "body": "Theme every native browser affordance (`::selection`, `scrollbar-color`, `caret-color`, `:focus-visible`, `text-underline-offset`) directly from the palette so focus rings (`3px solid #36e2f5`, `3px` offset) and text selection (`#ff3e9d`) feel engineered into the console.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do step surfaces cleanly along `#120b1b` -> `#1b1129` -> `#241736` -> `#2d1d43` and reserve `#0d0815` for recessed photographic media wells.",
+      "Do pair filled `#ff3e9d`, `#ff8bc3`, `#36e2f5`, and `#f4b942` accents exclusively with `#120b1b` (`--ink-on-accent`) text so every button and badge clears WCAG AA/AAA (`>= 5.90:1`).",
+      "Do use authored inline SVGs (`2px–2.4px` stroke, `round` linecap and linejoin) for all UI control and navigation icons, keeping emojis strictly inside conversational Spanglish copy.",
+      "Do honor `prefers-reduced-motion: reduce` on smooth scrolling, spring dodge offsets, top-layer `<dialog>` scale transitions, and celebratory confetti bursts.",
+      "Do preserve concentric corner radii (`22px` outer chassis -> `15px` interactive slots/buttons -> `10px` inner media/inputs -> `999px` pills) and `3px solid #36e2f5` (`3px` offset) `:focus-visible` rings.",
+      "Do keep mobile capsules side-by-side (`2` columns) and all resting content visible on load so the entire choice console reads within the first viewport."
+    ],
+    "donts": [
+      "Don't place un-tinted neutral gray text or borders over plum surfaces; always use Cream Ink (`#fff6e5`), Lavender Ink (`#d4c7e6`), or cream alpha hairlines.",
+      "Don't apply zero-offset colored neon glow halos or hard `4px 4px 0` neobrutalist offset shadows; shadows must carry vertical offset, negative spread, and soft plum-black blur.",
+      "Don't hide resting sections at `opacity: 0` behind scroll triggers or trap keyboard/touch users inside the dodging `\"No puedo\"` interaction.",
+      "Don't set conversational headlines or body copy in `JetBrains Mono` (`--font-mono` belongs strictly to dates, runtimes, step telemetry, and pass keys).",
+      "Don't swap self-hosted `Bricolage Grotesque` or `Onest` for generic platform system sans fallbacks as the primary display/body voice, or invent eyebrow kickers above section headings.",
+      "Don't duplicate or override `:root` color tokens with un-tokenized gray or arbitrary hex values on new components or screens."
+    ]
+  }
+}
