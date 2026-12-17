@@ -3,283 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Qué sale este finde, Natalie? · Abdel invites you</title>
-  <meta name="description" content="Pick Friday Dec 18, Saturday Dec 19, or Sunday Dec 20: cozy horror movie + chocolate or Munich Pink Christmas before it closes.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120b1b'/%3E%3Cpath d='M16 26s-8.5-5.4-8.5-11.5A4.8 4.8 0 0 1 16 11a4.8 4.8 0 0 1 8.5 3.5C24.5 20.6 16 26 16 26Z' fill='%23ff3e9d'/%3E%3C/svg%3E">
+  <title>Hey Nathaly — Weekend Invite from Abdel</title>
+  <meta name="description" content="A quick weekend invite for Nathaly from Abdel: Friday Dec 18, Saturday Dec 19, or Sunday Dec 20.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2317101f'/%3E%3Cpath d='M16 25.5s-8.2-5.2-8.2-11A4.6 4.6 0 0 1 16 11a4.6 4.6 0 0 1 8.2 3.5c0 5.8-8.2 11-8.2 11Z' fill='%23ff6b9d'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-console">Skip to weekend choices</a>
+  <!-- Animated dreamy backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="aurora aurora-c"></div>
+    <canvas id="sparkle-canvas"></canvas>
+  </div>
 
-  <div class="shell">
-    <header class="marquee">
-      <div class="brand">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <path d="M8 10h8M8 14h5" />
-          <circle cx="17" cy="14" r="1.2" fill="currentColor" stroke="none" />
+  <div class="experience">
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="back-btn" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        <span>CITA-MATÓN · ABDEL &rarr; NATALIE</span>
+        <span>Back</span>
+      </button>
+
+      <div class="progress-dots" id="progress-dots" aria-label="Step progress">
+        <span class="dot is-active" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+        <span class="dot" data-dot="3"></span>
       </div>
-      <span class="marquee-steps" aria-hidden="true">01 DÍA &middot; 02 PLAN &middot; 03 ENVIAR</span>
-      <div class="marquee-meta">
-        <button type="button" class="sound-pill" id="sound-toggle-btn" aria-pressed="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13" />
-            <circle cx="6" cy="18" r="3" />
-            <circle cx="18" cy="16" r="3" />
-          </svg>
-          <span id="sound-btn-label">Mi Pan Su Su Sum</span>
-        </button>
-        <span class="deadline-pill" id="deadline-countdown">DEC 18–20 · PINK MARKET CLOSES DEC 20</span>
-      </div>
+
+      <button type="button" class="sound-toggle" id="sound-toggle-btn" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        </svg>
+        <span id="sound-toggle-label">Mute</span>
+      </button>
     </header>
 
-    <main id="main-console" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title"><span lang="es">¿Qué sale este finde,</span> <span class="hero-name">Natalie</span>?</h1>
-        <p class="hero-lead">
-          Pick your day, pick your vibe: cozy horror movies + chocolate at mine 🍫👻 or Munich’s Pink Christmas before it closes Sunday Dec 20 🎄💗.
+    <main class="stage" id="stage" aria-live="polite">
+      <!-- STEP 1: Welcome & Pick a Day -->
+      <section class="step is-active" data-step="0" aria-labelledby="step1-title">
+        <div class="media-pill">
+          <video id="welcome-video" src="assets/videos/bunny-peek.mp4" autoplay muted loop playsinline aria-label="Cute bunny peeking around the screen"></video>
+        </div>
+
+        <h1 id="step1-title">Hey <span class="accent">Nathaly</span> ✨</h1>
+        <p class="subtitle">
+          Abdel wants to kidnap you this weekend. Which day works for you?
         </p>
+
+        <div class="day-choices" id="day-choices"></div>
+
+        <div class="dodge-zone" id="dodge-zone">
+          <button type="button" class="dodge-btn" id="dodge-btn">I'm not free 🙈</button>
+        </div>
+
+        <!-- Inline reaction when "I'm not free" gets caught/dodges 3 times -->
+        <div class="nope-reveal" id="nope-reveal" hidden>
+          <div class="nope-video-wrap">
+            <video id="nope-video" src="assets/videos/bunny-kiss.mp4" muted loop playsinline aria-label="Cute grumpy bunny winking and blowing a kiss"></video>
+            <button type="button" class="mini-sound-btn" id="nope-sound-btn">Sound on 🔊</button>
+          </div>
+          <div class="nope-copy">
+            <h2>Nice try, Nathaly 🥺</h2>
+            <p>Chocolate and good vibes are waiting — pick a day above instead?</p>
+            <button type="button" class="primary-btn" id="nope-ok-btn">Okay fine, show me the days 💕</button>
+          </div>
+        </div>
       </section>
 
-      <section class="console-grid" aria-label="Weekend dispenser choices">
-        <section class="bay" aria-labelledby="day-heading">
-          <h2 class="bay-heading" id="day-heading">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            Pick your night
-          </h2>
-          <div class="day-list" id="day-list">
-            <button type="button" class="day-slot" data-day="friday" aria-pressed="false">
-              <span class="day-main">
-                <span class="day-date">Fri Dec 18</span>
-                <span class="day-es" lang="es">Viernes chill</span>
-              </span>
-              <span class="day-tag">Cosy kickoff</span>
-            </button>
-            <button type="button" class="day-slot" data-day="saturday" aria-pressed="true">
-              <span class="day-main">
-                <span class="day-date">Sat Dec 19</span>
-                <span class="day-es" lang="es">Sábado estrella</span>
-              </span>
-              <span class="day-tag">Best for Market</span>
-            </button>
-            <button type="button" class="day-slot" data-day="sunday" aria-pressed="false">
-              <span class="day-main">
-                <span class="day-date">Sun Dec 20</span>
-                <span class="day-es" lang="es">Domingo final</span>
-              </span>
-              <span class="day-tag">Last day · 10 PM</span>
-            </button>
-          </div>
-        </section>
+      <!-- STEP 2: Pick the Vibe -->
+      <section class="step" data-step="1" hidden aria-labelledby="step2-title">
+        <h1 id="step2-title">What are we doing on <span class="accent" id="chosen-day-label">Saturday</span>?</h1>
+        <p class="subtitle">
+          Cozy night in, or catching Munich's Pink Christmas before it closes Dec 20.
+        </p>
 
-        <section class="bay" aria-labelledby="plan-heading">
-          <h2 class="bay-heading" id="plan-heading">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5L4.8 8.2l5-.7z" />
-            </svg>
-            Choose the vibe
-          </h2>
-          <div class="capsule-pair">
-            <button type="button" class="capsule" data-plan="horror" aria-pressed="true">
-              <span class="capsule-thumb">
-                <img src="assets/movie-night-deserts.webp" alt="Cozy chocolate fondue mug with dipped marshmallows, raspberries, and wafers" width="960" height="1280">
-              </span>
-              <h3 class="capsule-title">Horror + <span class="nowrap-tail">Chocolate 🍫</span></h3>
-              <p class="capsule-sub" lang="es">Peli de miedo + mucho chocolate</p>
-              <span class="capsule-status">3 trailers &rarr;</span>
-            </button>
+        <div class="plan-cards" id="plan-cards"></div>
 
-            <button type="button" class="capsule" data-plan="market" aria-pressed="false">
-              <span class="capsule-thumb">
-                <img src="assets/pink-christmas.webp" alt="Glowing pink lanterns and festive stalls at Munich Pink Christmas market" width="1200" height="900" fetchpriority="high">
-              </span>
-              <h3 class="capsule-title">Pink <span class="nowrap-tail">Christmas 🎄</span></h3>
-              <p class="capsule-sub" lang="es">Stephansplatz · hasta el 20 dic</p>
-              <span class="capsule-status">Dec 20 close &rarr;</span>
-            </button>
-          </div>
-        </section>
-      </section>
-
-      <div class="dispatch-bar" role="status" aria-live="polite" id="status-dispatch">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-        <span id="status-text">Sábado 19!! Catching Pink Christmas before it closes + un plan increíble 🎄💗</span>
-      </div>
-
-      <div class="action-deck">
-        <button type="button" class="btn-primary" id="lock-jump-btn">
-          <span>Lock in my plan</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg>
+        <button type="button" class="ghost-btn" id="combo-btn">
+          Wait — can we do BOTH? 🎄🍫
         </button>
-
-        <div class="dodge-arena" id="dodge-arena">
-          <span class="dodge-peek" aria-hidden="true">
-            <img src="assets/sad-fallback.webp" alt="" width="40" height="40">
-          </span>
-          <span class="dodge-hint" id="dodge-hint">Secret trap:</span>
-          <button type="button" class="btn-dodge" id="dodge-btn">No puedo / Not free 🙈</button>
-        </div>
-      </div>
-
-      <section class="sad-card" id="sad-card" hidden aria-live="polite">
-        <div class="sticker-frame">
-          <img id="sad-sticker-img" src="assets/sad-fallback.webp" alt="Dramatic sad reaction sticker pretending Abdel is heartbroken" width="600" height="600">
-        </div>
-        <div class="sad-copy">
-          <h2 id="sad-caption">POV: Abdel right now si dices que no 🥺💔</h2>
-          <p id="sad-subcaption">Dale una oportunidad al finde, porfa — habrá chocolate y cero drama.</p>
-        </div>
-        <button type="button" class="btn-primary" id="forgive-btn">Vale, let me pick a day 💗</button>
       </section>
 
-      <section class="section" id="horror-section" aria-labelledby="horror-heading">
-        <div class="section-header">
-          <h2 id="horror-heading">Movie night lineup (starter picks) 🎬🍫</h2>
-          <p class="section-note">Watch any trailer first, tap the vibe you want, or type your own movie below.</p>
-        </div>
+      <!-- STEP 3: Pick a Movie -->
+      <section class="step" data-step="2" hidden aria-labelledby="step3-title">
+        <h1 id="step3-title">Pick our horror movie 🍿</h1>
+        <p class="subtitle">
+          Tap one you want to watch (with lots of chocolate).
+        </p>
 
-        <div class="movies-grid" id="movies-grid"></div>
+        <div class="movie-grid" id="movie-grid"></div>
 
-        <div class="custom-movie-row">
-          <label for="custom-movie-input">Got another horror movie in mind, Natalie? 👀</label>
-          <input id="custom-movie-input" class="text-input" type="text" placeholder="Type another movie title (optional)">
-        </div>
+        <form class="custom-movie-bar" id="custom-movie-form">
+          <input id="custom-movie-input" type="text" placeholder="Or type another movie you want..." aria-label="Suggest your own movie">
+          <button type="submit" class="secondary-btn">Use this &rarr;</button>
+        </form>
       </section>
 
-      <section class="section" id="market-section" aria-labelledby="market-heading">
-        <div class="section-header">
-          <h2 id="market-heading">Pink Christmas at Stephansplatz 🎄💗</h2>
-          <p class="section-note">Outdoor lights, warm drinks, and closing weekend energy before Sunday Dec 20 ends.</p>
-        </div>
+      <!-- STEP 4: Final Confirm & Funny Celebration -->
+      <section class="step" data-step="3" hidden aria-labelledby="step4-title">
+        <!-- Pre-submit confirmation -->
+        <div class="confirm-view" id="confirm-view">
+          <h1 id="step4-title">Looks like a date! 💗</h1>
+          <p class="subtitle" id="confirm-summary-line">
+            Saturday, Dec 19 · Horror Movie + Chocolate · Talk to Me
+          </p>
 
-        <div class="market-band">
-          <div class="market-photo">
-            <img src="assets/pink-christmas.webp" alt="Pink glowing lantern orbs and stalls at Pink Christmas Munich" width="1200" height="900" loading="lazy">
-          </div>
-          <div class="market-copy">
-            <h3>Catch it before Sunday Dec 20 closes!</h3>
-            <p>
-              Saturday Dec 19 is the sweet spot before the final curtain on Sunday Dec 20 (open until 10 PM). Warm Glühwein or hot chocolate, pink lights, and zero couch-potato guilt.
-            </p>
-            <ul class="market-facts">
-              <li>Where: Stephansplatz (Glockenbachviertel)</li>
-              <li>Deadline: Last weekend — closes Sunday Dec 20</li>
-              <li>Bonus: We can still do chocolate + horror movie after 👀🍫</li>
-            </ul>
-            <label class="combo-toggle">
-              <input type="checkbox" id="combo-checkbox">
-              <span id="combo-label">Combo mode: Do BOTH Pink Christmas + Horror &amp; Chocolate!</span>
-            </label>
-          </div>
-        </div>
-      </section>
+          <form class="confirm-form" id="confirm-form">
+            <textarea id="note-input" rows="2" placeholder="Any note for Abdel? (snack request, time...)" aria-label="Optional note for Abdel"></textarea>
 
-      <section class="section" id="rsvp-section" aria-labelledby="rsvp-heading">
-        <div class="section-header">
-          <h2 id="rsvp-heading">Lock in our weekend pass 💌</h2>
-          <p class="section-note">Sends straight to Abdel’s inbox, plus instant WhatsApp &amp; copy buttons so nothing gets lost.</p>
-        </div>
+            <button type="submit" class="primary-btn big-cta" id="confirm-btn">
+              <span id="confirm-btn-text">I'm coming! Send to Abdel 💌</span>
+            </button>
 
-        <div class="rsvp-box">
-          <div class="pass-preview" aria-live="polite">
-            <h3>Natalie &amp; Abdel · Weekend Pass</h3>
-            <dl class="pass-dl">
-              <div class="pass-row">
-                <dt>DAY</dt>
-                <dd id="summary-day">Sat Dec 19 (Sábado estrella)</dd>
-              </div>
-              <div class="pass-row">
-                <dt>MAIN PLAN</dt>
-                <dd id="summary-plan">Horror Movie + Chocolate</dd>
-              </div>
-              <div class="pass-row">
-                <dt>MOVIE PICK</dt>
-                <dd id="summary-movie">Talk to Me (2023)</dd>
-              </div>
-              <div class="pass-row">
-                <dt>COMBO</dt>
-                <dd id="summary-combo">Just the main plan</dd>
-              </div>
-            </dl>
-          </div>
-
-          <form class="rsvp-form" id="rsvp-form">
-            <div class="field-group">
-              <label for="natalie-note">Add a note, snack request, or time preference ✨</label>
-              <textarea id="natalie-note" class="textarea-input" rows="3" placeholder="e.g. Bring dark chocolate + let's meet around 19:00!"></textarea>
-            </div>
-
-            <div class="rsvp-actions">
-              <button type="submit" class="btn-primary" id="submit-rsvp-btn">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                </svg>
-                <span id="submit-btn-text">Send my answer to Abdel</span>
-              </button>
-              <a class="btn-secondary" id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-                <span>WhatsApp</span>
-              </a>
-              <button type="button" class="btn-secondary" id="copy-plan-btn">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span id="copy-btn-text">Copy summary</span>
-              </button>
-            </div>
-
-            <div class="submit-status" id="submit-status" hidden role="status" aria-live="polite">
-              <p id="submit-status-msg"></p>
-              <div class="backup-buttons">
-                <button type="button" class="btn-secondary" id="reset-rsvp-btn">Change my pick</button>
-              </div>
+            <div class="quick-links">
+              <a class="text-link" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">Or send on WhatsApp</a>
+              <span aria-hidden="true">&middot;</span>
+              <button type="button" class="text-link" id="copy-btn">Copy plan</button>
             </div>
           </form>
         </div>
+
+        <!-- Post-submit celebration (runs Mi Pan Su Su Sum in the background + dancing puppy!) -->
+        <div class="celebrate-view" id="celebrate-view" hidden>
+          <div class="celebrate-video-wrap">
+            <video id="celebrate-video" src="assets/videos/puppy-conga.mp4" muted loop playsinline aria-label="Happy puppy dancing in celebration"></video>
+          </div>
+
+          <h1>YESS! Can't wait, <span class="accent">Nathaly</span> 🎉</h1>
+          <p class="subtitle" id="celebrate-message">
+            Sending your plan to Abdel right now!
+          </p>
+
+          <div class="celebrate-actions">
+            <a class="primary-btn" id="celebrate-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+              Tell Abdel on WhatsApp 💬
+            </a>
+            <button type="button" class="secondary-btn" id="celebrate-copy-btn">Copy summary</button>
+            <button type="button" class="ghost-btn" id="start-over-btn">Change something</button>
+          </div>
+        </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <span>Made with chocolate &amp; questionable bravery by Abdel for Natalie · Dec 18–20, 2026</span>
-      <span>Photos via Wikimedia Commons (CC BY / CC0) &amp; official studio trailers</span>
-    </footer>
   </div>
 
-  <dialog id="trailer-dialog" closedby="any" aria-labelledby="trailer-dialog-title">
-    <div class="dialog-head">
-      <h2 id="trailer-dialog-title">Official Trailer</h2>
-      <form method="dialog">
-        <button type="submit" class="btn-secondary" id="close-trailer-btn" aria-label="Close trailer">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-          <span>Close</span>
-        </button>
-      </form>
-    </div>
-    <div class="dialog-frame-wrap" id="trailer-frame-wrap"></div>
-    <div class="dialog-foot">
-      <span id="trailer-dialog-caption">Watch inside or pop out to YouTube if embeds are blocked.</span>
-      <a class="jump-link" id="trailer-youtube-link" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
-    </div>
-  </dialog>
-
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-  <audio id="vibe-audio" src="assets/mi-pan-su-su-sum.mp3" preload="none" loop></audio>
+  <audio id="celebrate-audio" src="assets/mi-pan-su-su-sum.mp3" preload="auto"></audio>
 
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
