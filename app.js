@@ -3,6 +3,9 @@
   if (!cfg) return;
 
   const STORAGE_KEY = "abdel-nathaly-story-2026";
+  let celebrateBlobUrl = null;
+  let celebratePrewarmStarted = false;
+
   const state = {
     step: 0,
     step1Revealed: false,
@@ -142,7 +145,7 @@
   }
 
   /* Directional View Transitions navigation */
-  function goToStep(nextStep, direction = "forward") {
+  function goToStep(nextStep, direction = "forward", onDomVisible) {
     const apply = () => {
       state.step = nextStep;
       const dotIndex = nextStep === "nope" ? 0 : Number(nextStep);
@@ -161,19 +164,20 @@
       renderCurrentStep();
       syncAmbientVideos();
       syncSoundButton();
+      if (onDomVisible) onDomVisible();
       window.scrollTo({ top: 0, behavior: "instant" });
     };
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced && document.startViewTransition) {
       try {
-        document.startViewTransition({ update: apply, types: [direction] });
+        return document.startViewTransition({ update: apply, types: [direction] });
       } catch {
-        document.startViewTransition(apply);
+        return document.startViewTransition(apply);
       }
-    } else {
-      apply();
     }
+    apply();
+    return null;
   }
 
   function getActiveDay() {
@@ -216,11 +220,28 @@
       : `https://wa.me/?text=${text}`;
   }
 
+  function prewarmFinaleMedia() {
+    if (celebratePrewarmStarted) return;
+    celebratePrewarmStarted = true;
+    fetch(cfg.media.celebrateVideo)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!blob) return;
+        celebrateBlobUrl = URL.createObjectURL(blob);
+        if (els.celebrateVideo && !state.notFree && !state.submitted) {
+          els.celebrateVideo.src = celebrateBlobUrl;
+          els.celebrateVideo.load();
+        }
+      })
+      .catch(() => {});
+  }
+
   function revealStep1Choices() {
     if (state.step1Revealed) return;
     state.step1Revealed = true;
     els.tapOverlay.hidden = true;
     els.step1Choices.hidden = false;
+    prewarmFinaleMedia();
   }
 
   function renderDays() {
@@ -376,8 +397,9 @@
       els.noteInput.placeholder = "Any note for Abdel? (snack request, time...)";
       els.confirmBtnText.textContent = "I'm coming! Send to Abdel ✨";
       if (els.celebrateVideo) {
-        if (els.celebrateVideo.getAttribute("src") !== cfg.media.celebrateVideo) {
-          els.celebrateVideo.setAttribute("src", cfg.media.celebrateVideo);
+        const expectedSrc = celebrateBlobUrl || cfg.media.celebrateVideo;
+        if (els.celebrateVideo.getAttribute("src") !== expectedSrc) {
+          els.celebrateVideo.setAttribute("src", expectedSrc);
           els.celebrateVideo.setAttribute("poster", cfg.media.celebratePoster || "");
           els.celebrateVideo.load();
         }
@@ -488,25 +510,74 @@
     }, 2200);
   }
 
-  function playCelebrationAudio() {
-    const audio = els.celebrateAudio;
-    if (!audio) return;
-    audio.currentTime = 0;
-    audio.volume = 0.78;
-    audio.play()
-      .then(() => {
-        syncSoundButton();
-      })
-      .catch(() => {
-        syncSoundButton();
-      });
-  }
-
   function stopCelebrationAudio() {
     if (els.celebrateAudio && !els.celebrateAudio.paused) {
       els.celebrateAudio.pause();
     }
     syncSoundButton();
+  }
+
+  function syncPlayCelebration() {
+    const video = els.celebrateVideo;
+    const audio = els.celebrateAudio;
+    if (!video || !audio) {
+      goToStep(3, "forward");
+      return;
+    }
+
+    audio.volume = 0.78;
+    let videoPlayingStarted = false;
+    let audioUnlocked = false;
+
+    const beginBoth = () => {
+      if (state.notFree || !state.submitted) return;
+      audio.currentTime = 0;
+      audio.play().then(syncSoundButton).catch(syncSoundButton);
+      burstConfetti();
+    };
+
+    // 1. Unlock audio synchronously inside direct click handler (required on iOS Safari)
+    if (video.readyState >= 3) {
+      videoPlayingStarted = true;
+      audio.currentTime = 0;
+      audio.play().then(() => { audioUnlocked = true; syncSoundButton(); }).catch(syncSoundButton);
+    } else {
+      audio.currentTime = 0;
+      audio.play()
+        .then(() => {
+          audioUnlocked = true;
+          if (!videoPlayingStarted) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+          syncSoundButton();
+        })
+        .catch(syncSoundButton);
+    }
+
+    // 2. Flip to #celebrate-view and start video the moment DOM becomes visible
+    goToStep(3, "forward", () => {
+      video.muted = true;
+      video.currentTime = 0;
+
+      if (videoPlayingStarted) {
+        video.play().catch(() => {});
+        burstConfetti();
+        return;
+      }
+
+      const onPlaying = () => {
+        if (videoPlayingStarted) return;
+        videoPlayingStarted = true;
+        if (audioUnlocked || video.readyState >= 3) {
+          beginBoth();
+        }
+      };
+
+      video.addEventListener("playing", onPlaying, { once: true });
+      setTimeout(onPlaying, 1600);
+      video.play().catch(() => onPlaying());
+    });
   }
 
   async function submitPlan(event) {
@@ -520,10 +591,6 @@
 
     els.confirmBtn.disabled = true;
     els.confirmBtnText.textContent = "Sending to Abdel...";
-
-    if (!state.notFree) {
-      playCelebrationAudio();
-    }
 
     const payload = state.notFree
       ? {
@@ -554,13 +621,27 @@
       // Ignore storage errors
     }
 
-    if (!state.notFree) {
-      burstConfetti();
+    if (state.notFree) {
+      goToStep(3, "forward", () => {
+        if (els.celebrateVideo) {
+          els.celebrateVideo.muted = true;
+          els.celebrateVideo.play().catch(() => {});
+        }
+      });
+    } else {
+      syncPlayCelebration();
     }
-    goToStep(3, "forward");
-    if (els.celebrateVideo) {
-      els.celebrateVideo.muted = true;
-      els.celebrateVideo.play().catch(() => {});
+
+    const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if (isLocalHost) {
+      els.celebrateMsg.textContent = state.notFree
+        ? `Ready! Tap WhatsApp below to let ${cfg.senderName} know.`
+        : `Ready for ${day.title}! Tap WhatsApp below to tell ${cfg.senderName} 🎉`;
+      els.confirmBtn.disabled = false;
+      els.confirmBtnText.textContent = state.notFree
+        ? "Send to Abdel ✨"
+        : "I'm coming! Send to Abdel ✨";
+      return;
     }
 
     try {
