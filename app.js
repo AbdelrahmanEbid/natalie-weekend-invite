@@ -3,8 +3,8 @@
   if (!cfg) return;
 
   const STORAGE_KEY = "abdel-nathaly-story-2026";
-  let celebrateBlobUrl = null;
   let celebratePrewarmStarted = false;
+  let resumeSparkles = null;
 
   const state = {
     step: 0,
@@ -91,7 +91,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    let rafId = null;
+
     function draw() {
+      if (document.body.classList.contains("is-story-mode")) {
+        rafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
         if (!reduced) {
@@ -106,12 +112,29 @@
         ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
         ctx.fill();
       }
-      if (!reduced) requestAnimationFrame(draw);
+      if (!reduced) {
+        rafId = requestAnimationFrame(draw);
+      }
     }
+
+    resumeSparkles = () => {
+      if (!reduced && !rafId && !document.body.classList.contains("is-story-mode")) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
 
     resize();
     window.addEventListener("resize", resize);
     draw();
+  }
+
+  function syncStoryModeClass() {
+    const isStory =
+      state.step === 0 ||
+      state.step === "nope" ||
+      (state.step === 3 && state.submitted);
+    document.body.classList.toggle("is-story-mode", isStory);
+    if (!isStory && resumeSparkles) resumeSparkles();
   }
 
   function syncAmbientVideos() {
@@ -162,6 +185,7 @@
       }
       els.backBtn.hidden = nextStep === 0 || (nextStep === 3 && state.submitted);
       renderCurrentStep();
+      syncStoryModeClass();
       syncAmbientVideos();
       syncSoundButton();
       if (onDomVisible) onDomVisible();
@@ -223,17 +247,8 @@
   function prewarmFinaleMedia() {
     if (celebratePrewarmStarted) return;
     celebratePrewarmStarted = true;
-    fetch(cfg.media.celebrateVideo)
-      .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => {
-        if (!blob) return;
-        celebrateBlobUrl = URL.createObjectURL(blob);
-        if (els.celebrateVideo && !state.notFree && !state.submitted) {
-          els.celebrateVideo.src = celebrateBlobUrl;
-          els.celebrateVideo.load();
-        }
-      })
-      .catch(() => {});
+    // Warm HTTP cache natively without creating a blob IPC copy on iOS WebKit
+    fetch(cfg.media.celebrateVideo).catch(() => {});
   }
 
   function revealStep1Choices() {
@@ -397,9 +412,8 @@
       els.noteInput.placeholder = "Any note for Abdel? (snack request, time...)";
       els.confirmBtnText.textContent = "I'm coming! Send to Abdel ✨";
       if (els.celebrateVideo) {
-        const expectedSrc = celebrateBlobUrl || cfg.media.celebrateVideo;
-        if (els.celebrateVideo.getAttribute("src") !== expectedSrc) {
-          els.celebrateVideo.setAttribute("src", expectedSrc);
+        if (els.celebrateVideo.getAttribute("src") !== cfg.media.celebrateVideo) {
+          els.celebrateVideo.setAttribute("src", cfg.media.celebrateVideo);
           els.celebrateVideo.setAttribute("poster", cfg.media.celebratePoster || "");
           els.celebrateVideo.load();
         }
@@ -411,7 +425,20 @@
     els.noteInput.value = state.note;
 
     els.confirmView.hidden = state.submitted;
-    els.celebrateView.hidden = !state.submitted;
+    if (state.submitted) {
+      els.celebrateView.classList.remove("is-primed");
+      els.celebrateView.hidden = false;
+    } else if (state.step === 3 && !state.notFree) {
+      // Prime native H.264 decoder while she reviews Our weekend plan (before tap!)
+      els.celebrateView.hidden = false;
+      els.celebrateView.classList.add("is-primed");
+      if (els.celebrateVideo && els.celebrateVideo.readyState === 0) {
+        els.celebrateVideo.load();
+      }
+    } else {
+      els.celebrateView.classList.remove("is-primed");
+      els.celebrateView.hidden = true;
+    }
   }
 
   /* Sneaky "I'm not free" 3-dodge -> full-screen Pepe meme video */
@@ -496,13 +523,13 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const colors = ["#ff6b9d", "#f7c572", "#fff7f2", "#c084fc"];
     els.confettiLayer.innerHTML = "";
-    for (let i = 0; i < 42; i += 1) {
+    for (let i = 0; i < 22; i += 1) {
       const el = document.createElement("span");
       el.className = "confetti-piece";
       el.style.left = `${Math.random() * 100}%`;
       el.style.backgroundColor = colors[i % colors.length];
-      el.style.animationDelay = `${Math.random() * 0.35}s`;
-      el.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+      el.style.animationDelay = `${Math.random() * 0.28}s`;
+      el.style.setProperty("--drift", `${(Math.random() - 0.5) * 160}px`);
       els.confettiLayer.appendChild(el);
     }
     setTimeout(() => {
@@ -517,67 +544,68 @@
     syncSoundButton();
   }
 
+  function revealStep4CelebrateDirect() {
+    state.step = 3;
+    els.backBtn.hidden = true;
+    els.confirmView.hidden = true;
+    els.celebrateView.classList.remove("is-primed");
+    els.celebrateView.hidden = false;
+    renderCurrentStep();
+    syncStoryModeClass();
+    syncSoundButton();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function syncPlayCelebration() {
     const video = els.celebrateVideo;
     const audio = els.celebrateAudio;
     if (!video || !audio) {
-      goToStep(3, "forward");
+      revealStep4CelebrateDirect();
       return;
     }
 
-    audio.volume = 0.78;
-    let videoPlayingStarted = false;
-    let audioUnlocked = false;
+    // Reveal directly WITHOUT ViewTransition snapshot so WebKit doesn't freeze live video layers
+    revealStep4CelebrateDirect();
 
-    const beginBoth = () => {
-      if (state.notFree || !state.submitted) return;
+    audio.volume = 0.78;
+    video.muted = true;
+    video.currentTime = 0;
+
+    if (video.readyState >= 3) {
+      video.play().catch(() => {});
       audio.currentTime = 0;
       audio.play().then(syncSoundButton).catch(syncSoundButton);
-      burstConfetti();
-    };
-
-    // 1. Unlock audio synchronously inside direct click handler (required on iOS Safari)
-    if (video.readyState >= 3) {
-      videoPlayingStarted = true;
-      audio.currentTime = 0;
-      audio.play().then(() => { audioUnlocked = true; syncSoundButton(); }).catch(syncSoundButton);
-    } else {
-      audio.currentTime = 0;
-      audio.play()
-        .then(() => {
-          audioUnlocked = true;
-          if (!videoPlayingStarted) {
-            audio.pause();
-            audio.currentTime = 0;
-          }
-          syncSoundButton();
-        })
-        .catch(syncSoundButton);
+      setTimeout(burstConfetti, 180);
+      return;
     }
 
-    // 2. Flip to #celebrate-view and start video the moment DOM becomes visible
-    goToStep(3, "forward", () => {
-      video.muted = true;
-      video.currentTime = 0;
-
-      if (videoPlayingStarted) {
-        video.play().catch(() => {});
-        burstConfetti();
-        return;
+    let videoPlayingStarted = false;
+    let audioUnlocked = false;
+    const startBoth = () => {
+      if (videoPlayingStarted) return;
+      videoPlayingStarted = true;
+      if (audioUnlocked || video.readyState >= 3) {
+        audio.currentTime = 0;
+        audio.play().then(syncSoundButton).catch(syncSoundButton);
       }
+      setTimeout(burstConfetti, 180);
+    };
 
-      const onPlaying = () => {
-        if (videoPlayingStarted) return;
-        videoPlayingStarted = true;
-        if (audioUnlocked || video.readyState >= 3) {
-          beginBoth();
+    audio.currentTime = 0;
+    audio.play()
+      .then(() => {
+        audioUnlocked = true;
+        if (!videoPlayingStarted) {
+          audio.pause();
+          audio.currentTime = 0;
         }
-      };
+        syncSoundButton();
+      })
+      .catch(syncSoundButton);
 
-      video.addEventListener("playing", onPlaying, { once: true });
-      setTimeout(onPlaying, 1600);
-      video.play().catch(() => onPlaying());
-    });
+    video.addEventListener("playing", startBoth, { once: true });
+    setTimeout(startBoth, 1400);
+    video.play().catch(() => startBoth());
   }
 
   async function submitPlan(event) {
@@ -622,12 +650,11 @@
     }
 
     if (state.notFree) {
-      goToStep(3, "forward", () => {
-        if (els.celebrateVideo) {
-          els.celebrateVideo.muted = true;
-          els.celebrateVideo.play().catch(() => {});
-        }
-      });
+      revealStep4CelebrateDirect();
+      if (els.celebrateVideo) {
+        els.celebrateVideo.muted = true;
+        els.celebrateVideo.play().catch(() => {});
+      }
     } else {
       syncPlayCelebration();
     }
@@ -806,6 +833,7 @@
   renderPlans();
   renderMovies();
   initSparkles();
+  syncStoryModeClass();
   renderCurrentStep();
   syncAmbientVideos();
 })();
