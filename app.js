@@ -2,9 +2,11 @@
   const cfg = window.INVITE_CONFIG;
   if (!cfg) return;
 
-  const STORAGE_KEY = "abdel-nathaly-weekend-2026";
+  const STORAGE_KEY = "abdel-nathaly-story-2026";
   const state = {
     step: 0,
+    step1Revealed: false,
+    frontPlan: "horror",
     dayId: "saturday",
     planId: "horror",
     combo: false,
@@ -22,16 +24,19 @@
     soundBtn: document.getElementById("sound-toggle-btn"),
     soundLabel: document.getElementById("sound-toggle-label"),
     welcomeVideo: document.getElementById("welcome-video"),
+    tapOverlay: document.getElementById("story-tap-overlay"),
+    step1Choices: document.getElementById("step1-choices"),
     dayChoices: document.getElementById("day-choices"),
     dodgeBtn: document.getElementById("dodge-btn"),
     dodgeZone: document.getElementById("dodge-zone"),
-    nopeReveal: document.getElementById("nope-reveal"),
+    nopeStage: document.getElementById("nope-stage"),
     nopeVideo: document.getElementById("nope-video"),
-    nopeSoundBtn: document.getElementById("nope-sound-btn"),
+    nopeEndOverlay: document.getElementById("nope-end-overlay"),
     nopeOkBtn: document.getElementById("nope-ok-btn"),
     nopeConfirmBtn: document.getElementById("nope-confirm-btn"),
     chosenDayLabel: document.getElementById("chosen-day-label"),
     planCards: document.getElementById("plan-cards"),
+    deckSwapBtn: document.getElementById("deck-swap-btn"),
     comboBtn: document.getElementById("combo-btn"),
     movieGrid: document.getElementById("movie-grid"),
     customMovieForm: document.getElementById("custom-movie-form"),
@@ -55,22 +60,22 @@
     sparkleCanvas: document.getElementById("sparkle-canvas")
   };
 
-  /* Ambient floating starlight canvas */
+  /* Ambient starlight particles (aurora background) */
   function initSparkles() {
     const canvas = els.sparkleCanvas;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
     let height = 0;
-    const particles = Array.from({ length: 38 }, () => ({
+    const particles = Array.from({ length: 34 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1 + Math.random() * 2.1,
-      speed: 0.00018 + Math.random() * 0.00035,
-      alpha: 0.18 + Math.random() * 0.45,
+      r: 1 + Math.random() * 2,
+      speed: 0.00018 + Math.random() * 0.00032,
+      alpha: 0.18 + Math.random() * 0.42,
       hue: Math.random() > 0.35 ? "255, 138, 184" : "247, 197, 114"
     }));
 
@@ -86,7 +91,7 @@
     function draw() {
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
-        if (!prefersReduced) {
+        if (!reduced) {
           p.y -= p.speed;
           if (p.y < -0.02) {
             p.y = 1.02;
@@ -98,7 +103,7 @@
         ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
         ctx.fill();
       }
-      if (!prefersReduced) requestAnimationFrame(draw);
+      if (!reduced) requestAnimationFrame(draw);
     }
 
     resize();
@@ -117,26 +122,45 @@
     if (state.step === 0) {
       els.welcomeVideo.muted = true;
       els.welcomeVideo.play().catch(() => {});
+    } else {
+      els.welcomeVideo.pause();
     }
+  }
+
+  function syncSoundButton() {
+    if (state.step === "nope") {
+      els.soundBtn.hidden = false;
+      els.soundLabel.textContent = els.nopeVideo.muted ? "Sound on 🔊" : "Mute 🔇";
+      return;
+    }
+    if (state.step === 3 && state.submitted && !state.notFree) {
+      els.soundBtn.hidden = false;
+      els.soundLabel.textContent = els.celebrateAudio.paused ? "Play sound 🔊" : "Pause sound";
+      return;
+    }
+    els.soundBtn.hidden = true;
   }
 
   /* Directional View Transitions navigation */
   function goToStep(nextStep, direction = "forward") {
     const apply = () => {
       state.step = nextStep;
+      const dotIndex = nextStep === "nope" ? 0 : Number(nextStep);
       for (const sec of els.steps) {
-        const active = Number(sec.dataset.step) === nextStep;
+        const rawStep = sec.dataset.step;
+        const active = rawStep === String(nextStep);
         sec.hidden = !active;
         sec.classList.toggle("is-active", active);
       }
       for (const dot of els.dots) {
         const idx = Number(dot.dataset.dot);
-        dot.classList.toggle("is-active", idx === nextStep);
-        dot.classList.toggle("is-done", idx < nextStep);
+        dot.classList.toggle("is-active", idx === dotIndex);
+        dot.classList.toggle("is-done", idx < dotIndex);
       }
       els.backBtn.hidden = nextStep === 0 || (nextStep === 3 && state.submitted);
       renderCurrentStep();
       syncAmbientVideos();
+      syncSoundButton();
       window.scrollTo({ top: 0, behavior: "instant" });
     };
 
@@ -156,6 +180,7 @@
     return cfg.days.find((d) => d.id === state.dayId) || cfg.days[1];
   }
 
+  /* Clean ASCII-safe WhatsApp text (prevents ? character glitches on iOS WhatsApp) */
   function buildSummaryText() {
     if (state.notFree) {
       const lines = [
@@ -191,6 +216,13 @@
       : `https://wa.me/?text=${text}`;
   }
 
+  function revealStep1Choices() {
+    if (state.step1Revealed) return;
+    state.step1Revealed = true;
+    els.tapOverlay.hidden = true;
+    els.step1Choices.hidden = false;
+  }
+
   function renderDays() {
     els.dayChoices.innerHTML = "";
     for (const day of cfg.days) {
@@ -201,12 +233,39 @@
       btn.addEventListener("click", () => {
         state.dayId = day.id;
         state.notFree = false;
-        els.nopeReveal.hidden = true;
-        pauseNopeVideo();
         goToStep(1, "forward");
       });
       els.dayChoices.appendChild(btn);
     }
+  }
+
+  /* Two stacked cards behind each other + tap/swipe swap */
+  let suppressDeckClick = false;
+
+  function syncDeckPositions() {
+    const cards = [...els.planCards.querySelectorAll(".plan-card")];
+    for (const card of cards) {
+      const isFront = card.dataset.planId === state.frontPlan;
+      card.dataset.pos = isFront ? "front" : "back";
+      card.setAttribute("aria-label", isFront
+        ? `Pick ${cfg.plans[card.dataset.planId].title}`
+        : `Bring ${cfg.plans[card.dataset.planId].title} to the front`
+      );
+    }
+    const nextPlanKey = state.frontPlan === "horror" ? "market" : "horror";
+    const numLabel = state.frontPlan === "horror" ? "1/2" : "2/2";
+    els.deckSwapBtn.textContent = `See ${cfg.plans[nextPlanKey].title} (${numLabel}) ↻`;
+  }
+
+  function swapDeckCards() {
+    const frontCard = els.planCards.querySelector('[data-pos="front"]');
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (frontCard && !reduced) {
+      frontCard.classList.add("is-flicking");
+      setTimeout(() => frontCard.classList.remove("is-flicking"), 140);
+    }
+    state.frontPlan = state.frontPlan === "horror" ? "market" : "horror";
+    syncDeckPositions();
   }
 
   function renderPlans() {
@@ -218,25 +277,54 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "plan-card";
+      card.dataset.planId = plan.id;
       card.innerHTML = `
         <div class="plan-photo">
           <img src="${plan.image}" alt="${plan.imageAlt}" width="${w}" height="${h}">
         </div>
         <h2>${plan.title}</h2>
         <p>${plan.subtitle}</p>
+        <span class="card-cta-pill">Pick this plan ✨</span>
       `;
       card.addEventListener("click", () => {
+        if (suppressDeckClick) return;
+        if (card.dataset.pos === "back") {
+          swapDeckCards();
+          return;
+        }
         state.planId = plan.id;
         state.combo = false;
         state.notFree = false;
-        if (plan.id === "horror") {
-          goToStep(2, "forward");
-        } else {
-          goToStep(3, "forward");
-        }
+        goToStep(plan.id === "horror" ? 2 : 3, "forward");
       });
       els.planCards.appendChild(card);
     }
+
+    // Horizontal swipe gesture to flick front card to back
+    let downX = 0;
+    let downY = 0;
+    let tracking = false;
+    els.planCards.addEventListener("pointerdown", (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      tracking = true;
+    });
+    els.planCards.addEventListener("pointerup", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - downX;
+      const dy = e.clientY - downY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        suppressDeckClick = true;
+        swapDeckCards();
+        setTimeout(() => { suppressDeckClick = false; }, 120);
+      }
+    });
+    els.planCards.addEventListener("pointercancel", () => {
+      tracking = false;
+    });
+
+    syncDeckPositions();
   }
 
   function renderMovies() {
@@ -270,9 +358,8 @@
       els.noteInput.placeholder = "Suggest another day or leave a quick note...";
       els.confirmBtnText.textContent = "Send to Abdel ✨";
       if (els.celebrateVideo) {
-        const targetVideo = cfg.media.nopeVideo;
-        if (els.celebrateVideo.getAttribute("src") !== targetVideo) {
-          els.celebrateVideo.setAttribute("src", targetVideo);
+        if (els.celebrateVideo.getAttribute("src") !== cfg.media.nopeVideo) {
+          els.celebrateVideo.setAttribute("src", cfg.media.nopeVideo);
           els.celebrateVideo.setAttribute("poster", cfg.media.nopePoster || "");
           els.celebrateVideo.load();
         }
@@ -289,14 +376,13 @@
       els.noteInput.placeholder = "Any note for Abdel? (snack request, time...)";
       els.confirmBtnText.textContent = "I'm coming! Send to Abdel ✨";
       if (els.celebrateVideo) {
-        const targetVideo = cfg.media.celebrateVideo;
-        if (els.celebrateVideo.getAttribute("src") !== targetVideo) {
-          els.celebrateVideo.setAttribute("src", targetVideo);
+        if (els.celebrateVideo.getAttribute("src") !== cfg.media.celebrateVideo) {
+          els.celebrateVideo.setAttribute("src", cfg.media.celebrateVideo);
           els.celebrateVideo.setAttribute("poster", cfg.media.celebratePoster || "");
           els.celebrateVideo.load();
         }
       }
-      els.celebrateTitle.innerHTML = `YESS! Can't wait, <span class="accent">${cfg.recipientName}</span> 🎉`;
+      els.celebrateTitle.innerHTML = `YESS! <span class="accent">${cfg.recipientName}</span> is coming!! 🎉`;
     }
 
     els.celebrateWaLink.href = buildWhatsAppUrl();
@@ -306,33 +392,21 @@
     els.celebrateView.hidden = !state.submitted;
   }
 
-  /* Sneaky "I'm not free" dodge + bunny kiss reveal */
-  const dodgeTexts = ["Wait, really? 👀", "Nope, try again 😜", "Look at this face 🥺"];
-
-  function updateNopeSoundBtn() {
-    if (!els.nopeSoundBtn || !els.nopeVideo) return;
-    els.nopeSoundBtn.textContent = els.nopeVideo.muted ? "Sound on 🔊" : "Mute 🔇";
-  }
-
-  function pauseNopeVideo() {
-    if (!els.nopeVideo) return;
-    els.nopeVideo.pause();
-    els.nopeVideo.muted = true;
-    updateNopeSoundBtn();
-  }
+  /* Sneaky "I'm not free" 3-dodge -> full-screen Pepe meme video */
+  const dodgeTexts = ["Wait, really? 👀", "Nope, try again 😜", "Wait... watch this 🥺"];
 
   function handleDodge(fromClick = false) {
     if (state.dodges >= 3) {
-      showNopeReveal(fromClick);
+      openFullScreenNope(fromClick);
       return;
     }
     state.dodges += 1;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced) {
       const zone = els.dodgeZone.getBoundingClientRect();
-      const maxX = Math.max(30, Math.min(95, zone.width * 0.34));
+      const maxX = Math.max(28, Math.min(90, zone.width * 0.3));
       const dx = (state.dodges % 2 === 1 ? -1 : 1) * maxX;
-      const dy = state.dodges === 2 ? -10 : 8;
+      const dy = state.dodges === 2 ? -8 : 6;
       const rot = (state.dodges % 2 === 1 ? -1 : 1) * 5;
       els.dodgeBtn.style.setProperty("--dx", `${dx}px`);
       els.dodgeBtn.style.setProperty("--dy", `${dy}px`);
@@ -340,37 +414,59 @@
     }
     els.dodgeBtn.textContent = dodgeTexts[state.dodges - 1];
     if (state.dodges >= 3) {
-      showNopeReveal(fromClick);
+      openFullScreenNope(fromClick);
     }
   }
 
-  function showNopeReveal(fromClick = false) {
+  function resetDodgeBtn() {
+    state.dodges = 0;
+    els.dodgeBtn.textContent = "I'm not free 🙈";
     els.dodgeBtn.style.setProperty("--dx", "0px");
     els.dodgeBtn.style.setProperty("--dy", "0px");
     els.dodgeBtn.style.setProperty("--drot", "0deg");
-    els.nopeReveal.hidden = false;
-    requestAnimationFrame(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      els.nopeReveal.scrollIntoView({
-        behavior: reduced ? "instant" : "smooth",
-        block: "center"
-      });
-    });
+  }
+
+  function stopNopeVideo() {
     if (!els.nopeVideo) return;
+    els.nopeVideo.pause();
+    els.nopeVideo.muted = true;
+  }
+
+  function openFullScreenNope(fromClick = false) {
+    els.nopeEndOverlay.hidden = true;
+    goToStep("nope", "forward");
+    if (!els.nopeVideo) {
+      els.nopeEndOverlay.hidden = false;
+      return;
+    }
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      els.nopeVideo.muted = true;
+      els.nopeEndOverlay.hidden = false;
+      syncSoundButton();
+      return;
+    }
 
     els.nopeVideo.currentTime = 0;
     if (fromClick) {
       els.nopeVideo.muted = false;
-      updateNopeSoundBtn();
-      els.nopeVideo.play().catch(() => {
-        els.nopeVideo.muted = true;
-        updateNopeSoundBtn();
-        els.nopeVideo.play().catch(() => {});
-      });
+      syncSoundButton();
+      els.nopeVideo.play()
+        .then(syncSoundButton)
+        .catch(() => {
+          els.nopeVideo.muted = true;
+          syncSoundButton();
+          els.nopeVideo.play().catch(() => {
+            els.nopeEndOverlay.hidden = false;
+          });
+        });
     } else {
       els.nopeVideo.muted = true;
-      updateNopeSoundBtn();
-      els.nopeVideo.play().catch(() => {});
+      syncSoundButton();
+      els.nopeVideo.play().catch(() => {
+        els.nopeEndOverlay.hidden = false;
+      });
     }
   }
 
@@ -396,15 +492,13 @@
     const audio = els.celebrateAudio;
     if (!audio) return;
     audio.currentTime = 0;
-    audio.volume = 0.72;
+    audio.volume = 0.78;
     audio.play()
       .then(() => {
-        els.soundBtn.hidden = false;
-        els.soundLabel.textContent = "Pause sound";
+        syncSoundButton();
       })
       .catch(() => {
-        els.soundBtn.hidden = false;
-        els.soundLabel.textContent = "Play sound 🔊";
+        syncSoundButton();
       });
   }
 
@@ -412,7 +506,7 @@
     if (els.celebrateAudio && !els.celebrateAudio.paused) {
       els.celebrateAudio.pause();
     }
-    els.soundBtn.hidden = true;
+    syncSoundButton();
   }
 
   async function submitPlan(event) {
@@ -428,7 +522,6 @@
     els.confirmBtnText.textContent = "Sending to Abdel...";
 
     if (!state.notFree) {
-      // Play the funny Mi Pan Su Su Sum clip immediately on her confirmation click!
       playCelebrationAudio();
     }
 
@@ -443,7 +536,7 @@
           Note: state.note.trim() || "(no extra note)"
         }
       : {
-          _subject: `Nathaly said YES for ${day.title} (${day.date})! 💌`,
+          _subject: `Nathaly is coming on ${day.title} (${day.date})! 🎉`,
           _template: "table",
           _captcha: "false",
           From: cfg.recipientName,
@@ -483,16 +576,16 @@
       if (res.ok && (data.success === true || data.success === "true")) {
         els.celebrateMsg.textContent = state.notFree
           ? `Sent to ${cfg.senderName}! Tap WhatsApp below if you want to chat.`
-          : `Sent to ${cfg.senderName}'s inbox! See you ${day.title}, ${day.date} 💕`;
+          : `Sent to ${cfg.senderName}'s inbox! Now tell him on WhatsApp for ${day.title} 🎉`;
       } else {
         els.celebrateMsg.textContent = state.notFree
           ? `Tap WhatsApp below to let ${cfg.senderName} know directly.`
-          : `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
+          : `Plan locked for ${day.title}! Tap WhatsApp below to tell ${cfg.senderName}.`;
       }
     } catch {
       els.celebrateMsg.textContent = state.notFree
         ? `Tap WhatsApp below to let ${cfg.senderName} know directly.`
-        : `Your plan for ${day.title} is locked! Tap WhatsApp below so ${cfg.senderName} sees it right away.`;
+        : `Plan locked for ${day.title}! Tap WhatsApp below to tell ${cfg.senderName}.`;
     } finally {
       els.confirmBtn.disabled = false;
       els.confirmBtnText.textContent = state.notFree
@@ -502,13 +595,20 @@
   }
 
   /* Event listeners */
+  els.tapOverlay.addEventListener("click", revealStep1Choices);
+
   els.backBtn.addEventListener("click", () => {
-    if (state.step === 3 && state.notFree) {
+    if (state.step === "nope") {
+      stopNopeVideo();
+      resetDodgeBtn();
+      goToStep(0, "backward");
+    } else if (state.step === 3 && state.notFree) {
       state.notFree = false;
+      resetDodgeBtn();
       goToStep(0, "backward");
     } else if (state.step === 3 && (state.planId === "market" && !state.combo)) {
       goToStep(1, "backward");
-    } else if (state.step > 0) {
+    } else if (typeof state.step === "number" && state.step > 0) {
       goToStep(state.step - 1, "backward");
     }
   });
@@ -519,30 +619,32 @@
 
   els.dodgeBtn.addEventListener("click", () => handleDodge(true));
 
-  els.nopeSoundBtn.addEventListener("click", () => {
-    if (!els.nopeVideo) return;
-    els.nopeVideo.muted = !els.nopeVideo.muted;
-    updateNopeSoundBtn();
-    if (!els.nopeVideo.muted) {
-      els.nopeVideo.play().catch(() => {});
-    }
+  els.nopeVideo.addEventListener("ended", () => {
+    els.nopeEndOverlay.hidden = false;
+  });
+
+  els.nopeVideo.addEventListener("error", () => {
+    els.nopeEndOverlay.hidden = false;
   });
 
   els.nopeOkBtn.addEventListener("click", () => {
-    els.nopeReveal.hidden = true;
-    pauseNopeVideo();
-    state.dodges = 0;
-    els.dodgeBtn.textContent = "I'm not free 🙈";
+    stopNopeVideo();
+    resetDodgeBtn();
+    state.step1Revealed = true;
+    els.tapOverlay.hidden = true;
+    els.step1Choices.hidden = false;
+    goToStep(0, "backward");
   });
 
   els.nopeConfirmBtn.addEventListener("click", () => {
     if (!state.notFree) state.note = "";
+    stopNopeVideo();
     state.notFree = true;
     state.submitted = false;
-    pauseNopeVideo();
-    els.nopeReveal.hidden = true;
     goToStep(3, "forward");
   });
+
+  els.deckSwapBtn.addEventListener("click", swapDeckCards);
 
   els.comboBtn.addEventListener("click", () => {
     state.combo = true;
@@ -582,19 +684,23 @@
   els.celebrateCopyBtn.addEventListener("click", () => copySummary(els.celebrateCopyBtn));
 
   els.soundBtn.addEventListener("click", () => {
+    if (state.step === "nope") {
+      els.nopeVideo.muted = !els.nopeVideo.muted;
+      if (!els.nopeVideo.muted && els.nopeVideo.paused) {
+        els.nopeVideo.play().catch(() => {});
+      }
+      syncSoundButton();
+      return;
+    }
+
     const audio = els.celebrateAudio;
     if (!audio) return;
     if (audio.paused) {
       audio.play().catch(() => {});
-      els.soundLabel.textContent = "Pause sound";
     } else {
       audio.pause();
-      els.soundLabel.textContent = "Play sound 🔊";
     }
-  });
-
-  els.celebrateAudio.addEventListener("ended", () => {
-    els.soundLabel.textContent = "Replay sound 🔊";
+    syncSoundButton();
   });
 
   els.startOverBtn.addEventListener("click", () => {
@@ -602,8 +708,7 @@
     state.submitted = false;
     state.notFree = false;
     if (wasNotFree) state.note = "";
-    state.dodges = 0;
-    els.dodgeBtn.textContent = "I'm not free 🙈";
+    resetDodgeBtn();
     stopCelebrationAudio();
     if (els.celebrateVideo) {
       els.celebrateVideo.pause();

@@ -15,11 +15,11 @@ window.INVITE_CONFIG = {
   media: {
     welcomeVideo: "assets/videos/bunny-peek.mp4",
     welcomePoster: "assets/videos/bunny-peek-poster.webp",
-    nopeVideo: "assets/videos/bunny-kiss.mp4",
-    nopePoster: "assets/videos/bunny-kiss-poster.webp",
+    nopeVideo: "assets/videos/pepe-weekend.mp4",
+    nopePoster: "assets/videos/pepe-weekend-poster.webp",
     celebrateVideo: "assets/videos/puppy-conga.mp4",
     celebratePoster: "assets/videos/puppy-conga-poster.webp",
-    celebrateAudio: "assets/mi-pan-su-su-sum.mp3",
+    celebrateAudio: "assets/celebration-kulikitaka.mp3",
     // Optional personal sad selfie slot: drop your photo at assets/abdel-sad.jpg and change src below
     sadStickerSrc: ""
   },

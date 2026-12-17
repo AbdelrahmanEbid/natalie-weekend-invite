@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Animated dreamy backdrop -->
+  <!-- Animated dreamy backdrop for non-story steps -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="aurora aurora-a"></div>
     <div class="aurora aurora-b"></div>
@@ -19,7 +19,7 @@
     <canvas id="sparkle-canvas"></canvas>
   </div>
 
-  <div class="experience">
+  <div class="experience" id="experience">
     <header class="top-bar">
       <button type="button" class="back-btn" id="back-btn" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -45,9 +45,9 @@
     </header>
 
     <main class="stage" id="stage" aria-live="polite">
-      <!-- STEP 1: Welcome & Pick a Day -->
-      <section class="step is-active" data-step="0" aria-labelledby="step1-title">
-        <div class="media-pill">
+      <!-- STEP 1: Full-screen bunny video + animated top prompt -> tap screen -> days + I'm not free -->
+      <section class="step story-step is-active" data-step="0" id="step1" aria-labelledby="step1-title">
+        <div class="story-media" aria-hidden="true">
           <video
             id="welcome-video"
             src="assets/videos/bunny-peek.mp4"
@@ -59,56 +59,75 @@
             loop
             playsinline
             preload="auto"
-            aria-label="Cute bunny peeking around the screen"
           ></video>
+          <div class="story-scrim"></div>
         </div>
 
-        <h1 id="step1-title">Hey <span class="accent">Nathaly</span> ✨</h1>
-        <p class="subtitle">
-          Abdel wants to kidnap you this weekend. Which day works for you?
-        </p>
-
-        <div class="day-choices" id="day-choices"></div>
-
-        <div class="dodge-zone" id="dodge-zone">
-          <button type="button" class="dodge-btn" id="dodge-btn">I'm not free 🙈</button>
-        </div>
-
-        <!-- Inline reaction when "I'm not free" dodges 3 times -->
-        <div class="nope-reveal" id="nope-reveal" hidden>
-          <div class="nope-video-wrap">
-            <video
-              id="nope-video"
-              src="assets/videos/bunny-kiss.mp4"
-              poster="assets/videos/bunny-kiss-poster.webp"
-              width="536"
-              height="952"
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="Cute grumpy bunny winking and blowing a kiss"
-            ></video>
-            <button type="button" class="mini-sound-btn" id="nope-sound-btn">Sound on 🔊</button>
+        <div class="story-content">
+          <div class="story-header">
+            <h1 id="step1-title" class="story-headline">
+              <span class="hl-line hl-1">Hey <span class="accent">Nathaly</span>, I want to</span>
+              <span class="hl-line hl-2">
+                <span class="kidnap-wrap">kidnap you<svg class="kidnap-underline" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q 80 4, 152 12 T 236 8" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span>
+                this weekend,
+              </span>
+              <span class="hl-line hl-3">which day works for you?</span>
+            </h1>
           </div>
-          <div class="nope-copy">
-            <h2>Nice try, Nathaly 🥺</h2>
-            <div class="nope-actions">
-              <button type="button" class="primary-btn" id="nope-ok-btn">Okay, I'll pick a day 💕</button>
-              <button type="button" class="secondary-btn" id="nope-confirm-btn">I'm really not free 🙈</button>
+
+          <button
+            type="button"
+            class="story-tap-overlay"
+            id="story-tap-overlay"
+            aria-label="Tap anywhere to reveal day choices"
+          >
+            <span class="tap-hint" id="tap-hint">Tap anywhere to choose ✨</span>
+          </button>
+
+          <div class="story-choices-drawer" id="step1-choices" hidden>
+            <div class="day-choices" id="day-choices"></div>
+            <div class="dodge-zone" id="dodge-zone">
+              <button type="button" class="dodge-btn" id="dodge-btn">I'm not free 🙈</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- STEP 2: Pick the Vibe -->
+      <!-- NOPE MEME SCREEN: Full-screen Pepe video -> reveal actions once video ends -->
+      <section class="step story-step nope-story" data-step="nope" id="nope-stage" hidden aria-label="Weekend reaction video">
+        <div class="story-media" aria-hidden="true">
+          <video
+            id="nope-video"
+            src="assets/videos/pepe-weekend.mp4"
+            poster="assets/videos/pepe-weekend-poster.webp"
+            width="540"
+            height="960"
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="story-scrim"></div>
+        </div>
+
+        <div class="nope-end-overlay" id="nope-end-overlay" hidden>
+          <h2>Nice try, <span class="accent">Nathaly</span> 🥺</h2>
+          <div class="nope-actions">
+            <button type="button" class="primary-btn" id="nope-ok-btn">Okay, I'll pick a day 💕</button>
+            <button type="button" class="secondary-btn" id="nope-confirm-btn">I'm really not free 🙈</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Two stacked activity cards behind each other (no scrolling!) -->
       <section class="step" data-step="1" hidden aria-labelledby="step2-title">
         <h1 id="step2-title">What are we doing on <span class="accent" id="chosen-day-label">Saturday</span>?</h1>
-        <p class="subtitle">
-          Cozy night in, or catching Munich's Pink Christmas before it closes Dec 20.
-        </p>
+        <p class="subtitle">Tap the front card to pick it, or tap behind to swap.</p>
 
-        <div class="plan-cards" id="plan-cards"></div>
+        <div class="deck-stage">
+          <div class="plan-deck" id="plan-cards"></div>
+          <button type="button" class="deck-swap-btn" id="deck-swap-btn">
+            See Pink Christmas Market (1/2) ↻
+          </button>
+        </div>
 
         <button type="button" class="ghost-btn" id="combo-btn">
           Wait — can we do BOTH? 🎄🍫
@@ -130,9 +149,9 @@
         </form>
       </section>
 
-      <!-- STEP 4: Final Confirm & Funny Celebration -->
-      <section class="step" data-step="3" hidden aria-labelledby="step4-title">
-        <!-- Pre-submit confirmation (no early WhatsApp escape so the finale plays next) -->
+      <!-- STEP 4: Final Confirm & Full-Screen Finale -->
+      <section class="step" data-step="3" id="step4" hidden aria-labelledby="step4-title">
+        <!-- Pre-submit confirmation -->
         <div class="confirm-view" id="confirm-view">
           <h1 id="step4-title">Our weekend plan ✨</h1>
           <p class="subtitle" id="confirm-summary-line">
@@ -148,9 +167,9 @@
           </form>
         </div>
 
-        <!-- Post-submit celebration (runs Mi Pan Su Su Sum in the background + dancing puppy!) -->
-        <div class="celebrate-view" id="celebrate-view" hidden>
-          <div class="celebrate-video-wrap">
+        <!-- Post-submit full-screen celebration -->
+        <div class="celebrate-view story-step" id="celebrate-view" hidden>
+          <div class="story-media" aria-hidden="true">
             <video
               id="celebrate-video"
               src="assets/videos/puppy-conga.mp4"
@@ -160,22 +179,26 @@
               muted
               loop
               playsinline
-              preload="metadata"
-              aria-label="Happy puppy dancing in celebration"
+              preload="auto"
             ></video>
+            <div class="story-scrim"></div>
           </div>
 
-          <h1 id="celebrate-title">YESS! Can't wait, <span class="accent">Nathaly</span> 🎉</h1>
-          <p class="subtitle" id="celebrate-message">
-            Sending your plan to Abdel right now!
-          </p>
+          <div class="celebrate-header">
+            <h1 id="celebrate-title">YESS! <span class="accent">Nathaly</span> is coming!! 🎉</h1>
+            <p class="subtitle" id="celebrate-message">
+              Sending your plan to Abdel right now!
+            </p>
+          </div>
 
-          <div class="celebrate-actions">
-            <a class="primary-btn" id="celebrate-wa-link" href="#" target="_blank" rel="noopener noreferrer">
-              Tell Abdel on WhatsApp 💬
-            </a>
-            <button type="button" class="secondary-btn" id="celebrate-copy-btn">Copy summary</button>
-            <button type="button" class="ghost-btn" id="start-over-btn">Change something</button>
+          <div class="celebrate-footer">
+            <div class="celebrate-actions">
+              <a class="primary-btn" id="celebrate-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+                Tell Abdel on WhatsApp 💬
+              </a>
+              <button type="button" class="secondary-btn" id="celebrate-copy-btn">Copy summary</button>
+              <button type="button" class="ghost-btn" id="start-over-btn">Change something</button>
+            </div>
           </div>
         </div>
       </section>
@@ -183,7 +206,7 @@
   </div>
 
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
-  <audio id="celebrate-audio" src="assets/mi-pan-su-su-sum.mp3" preload="auto"></audio>
+  <audio id="celebrate-audio" src="assets/celebration-kulikitaka.mp3" loop preload="auto"></audio>
 
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
